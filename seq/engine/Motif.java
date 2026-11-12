@@ -1111,6 +1111,15 @@ public abstract class Motif implements Cloneable
         return array;
         }
 
+    /** Converts a double[][] to a JSONArray */
+    public static JSONArray doubleToJSONArray2(double[][] vals)
+        {
+        JSONArray array = new JSONArray();
+        for(int i = 0; i < vals.length; i++)
+            array.put(vals[i]);
+        return array;
+        }
+
     /** Converts an int[][] to a JSONArray */
     public static JSONArray intToJSONArray2(int[][] vals)
         {
@@ -1192,6 +1201,15 @@ public abstract class Motif implements Cloneable
         return vals;
         }
 
+    /** Converts a JSONArray to a double[][] */
+    public static double[][] JSONToDoubleArray2(JSONArray array)
+        {
+        double[][] vals = new double[array.length()][];
+        for(int i = 0; i < vals.length; i++)
+            vals[i] = JSONToDoubleArray(array.getJSONArray(i));
+        return vals;
+        }
+
     /** Converts a JSONArray to a String[] */
     public static String[] JSONToStringArray(JSONArray array)
         {
@@ -1200,6 +1218,59 @@ public abstract class Motif implements Cloneable
             vals[i] = array.getString(i);
         return vals;
         }
+
+
+	/** Copy an array to another up to the minimum dimensions of either one. */
+    public static void copyTo(int[][] array, int[][] to) 
+        {
+        for(int i = 0; i < Math.min(array.length, to.length); i++)
+            {
+            copyTo(array[i], to[i]);
+            }
+        }
+
+	/** Copy an array to another up to the minimum dimensions of either one. */
+    public static void copyTo(double[][] array, double[][] to) 
+        {
+        for(int i = 0; i < Math.min(array.length, to.length); i++)
+            {
+            copyTo(array[i], to[i]);
+            }
+        }
+
+	/** Copy an array to another up to the minimum dimensions of either one. */
+    public static void copyTo(boolean[][] array, boolean[][] to) 
+        {
+        for(int i = 0; i < Math.min(array.length, to.length); i++)
+            {
+            copyTo(array[i], to[i]);
+            }
+        }
+
+	/** Copy an array to another up to the minimum dimensions of either one. */
+    public static void copyTo(int[] array, int[] to) 
+        {
+        System.arraycopy(array, 0, to, 0, Math.min(array.length, to.length));        
+        }
+
+	/** Copy an array to another. */
+    public static void copyTo(double[] array, double[] to) 
+        {
+        System.arraycopy(array, 0, to, 0, Math.min(array.length, to.length));        
+        }
+
+	/** Copy an array to another up to the minimum dimensions of either one. */
+    public static void copyTo(boolean[] array, boolean[] to) 
+        {
+        System.arraycopy(array, 0, to, 0, Math.min(array.length, to.length));        
+        }
+
+	/** Copy an array to another up to the minimum dimensions of either one. */
+    public static void copyTo(String[] array, String[] to) 
+        {
+        System.arraycopy(array, 0, to, 0, Math.min(array.length, to.length));        
+        }
+
        
     static int tags = 0;
     int tag = (++tags);
