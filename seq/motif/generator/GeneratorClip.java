@@ -94,7 +94,7 @@ public class GeneratorClip extends Clip
             }
         }
     
-    void buildClip()
+    void buildClip()		// builds the child clip if there is one
         {
         Generator generator = (Generator)getMotif();
         ArrayList<Motif.Child> children = generator.getChildren();
@@ -124,7 +124,7 @@ public class GeneratorClip extends Clip
             buildClip();
             }
             
-        if (node == null)
+        if (node == null || node.getAlgorithm() != generator.getAlgorithm())	// node has changed.  Note that this Clip might be root, so it never is replaced but it might not be the playing clip.
             {
             node = generator.getAlgorithm().buildNode(seq, this);
             }
