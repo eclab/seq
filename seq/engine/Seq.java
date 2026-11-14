@@ -981,6 +981,7 @@ public class Seq
             resetDeterministicRandom();
             if (stopped) 
                 { 
+        		root = data.buildClip(null);
                 root.reset();
                 currentCountIn = (countInMode != COUNT_IN_NONE ? 1 : 0) * bar * PPQ;                // reset, we're counting in
                 resuming = false;
