@@ -198,7 +198,7 @@ public class TriadexMuse extends Algorithm
         "Ed's Rhythm Piece",
         "The Crazy Cuckoo",
         "Birds 1",
-        "Birds2",
+        "Birds 2",
         "Dorian Muse",
         "Mesopotamia",
         "Swiss Yodeler",
