@@ -220,8 +220,6 @@ public abstract class Motif implements Cloneable
     protected Object loadData(Motif motif, JSONObject from) { return null; }
         
         
-        
-    
     /** Represents infinitely long intervals */
     public static final int INFINITY = -2;
     public static final int UNKNOWN = -3;
