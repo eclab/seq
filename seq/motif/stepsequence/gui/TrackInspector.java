@@ -327,7 +327,9 @@ public class TrackInspector extends WidgetList
             String[] chokes = new String[ss.getNumTracks() + 1];
             chokes[0] = "None";
             for(int i = 0; i < ss.getNumTracks(); i++)
-                chokes[i + 1] = "Track " + i;
+            	{
+                chokes[i + 1] = "Track " + (i + 1);
+                }
             trackChoke = new JComboBox(chokes);
             trackChoke.setSelectedIndex(ss.getTrackChoke(trackNum));
             trackChoke.addActionListener(new ActionListener()
@@ -338,7 +340,7 @@ public class TrackInspector extends WidgetList
                     int result = trackChoke.getSelectedIndex();
                     ReentrantLock lock = seq.getLock();
                     lock.lock();
-                    try { ss.setTrackChoke(trackNum, result); }
+                    try { ss.setTrackChoke(trackNum, result <= ss.getNumTracks() ? result : 0); }		// 0 is none, 1...getNumTracks() are tracks 0 ... getNumTracks() - 1
                     finally { lock.unlock(); }                              
                     }
                 });
