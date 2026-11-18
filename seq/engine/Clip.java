@@ -42,6 +42,16 @@ public abstract class Clip
     public static final int NO_NOTE_ID = -1; 
     public static final int SYSTEM_EXCLUSIVE_STATUS = 240;
 
+    ///// Used by various Clips to adjust for features of children.
+    /** The maximum amount the MIDI from a child can be transposed up or down.  But values are positive only, they go 0...MAX_TRANSPOSE * 2, so MAX_TRANSPOSE is "no transpose" */
+        public static final int MAX_TRANSPOSE = 24;
+    /** The maximum amount a child's MIDI velocity may be modified */
+        public static final double MAX_GAIN = 4.0;
+    /** The maximum amount a child may be sped up */
+        public static final double MAX_RATE = 16.0;
+    /** How often a child may be repeated. */
+        public static final int MAX_REPEAT_VALUE = 127;                // values go 0..127 inclusive
+    
     // The Seq
     protected Seq seq;
     // The motif corresponding to the Clip
@@ -574,7 +584,7 @@ public abstract class Clip
         }
 
     /** 
-        Corrects the given basic value, loading parameter values. Current options are:
+        Corrects the given basic value, loading parameter values and given a maximum legal value of 1.0. Current options are:
         -  >=0: a ground value
         -   -1: bound to random
         -   -2 ... -(NUM_PARAMETERS + 1) inclusive: a link to a parent parameter
@@ -589,7 +599,7 @@ public abstract class Clip
         }
     
     /** 
-        Corrects the given basic value, loading parameter values. Current options are:
+        Corrects the given basic value, loading parameter values and given the maximum legal value. Current options are:
         -  >=0: a ground value
         -   -1: bound to random
         -   -2 ... -(NUM_PARAMETERS + 1) inclusive: a link to a parent parameter
@@ -630,7 +640,7 @@ public abstract class Clip
         }
 
     /** 
-        Corrects the given basic value, loading parameter values. Current options are:
+        Corrects the given basic value, loading parameter values, and given the maximum legal value. Current options are:
         -  >=0: a ground value
         -   -1: bound to random
         -   -2 ... -(NUM_PARAMETERS + 1) inclusive: a link to a parent parameter
@@ -752,7 +762,7 @@ public abstract class Clip
         this is because it can go above 127 or between 0.0 and 1.0 if multiplied by various 
         gains, and then returned to reasonable values.  Ultimately it will be floored 
         to an int. NOTE: this is rarely called, at present only by Filter's Delay function to delay notes even beyond the end of the clip. */
-    public int scheduleNoteOn(int out, int note, double vel, int time) 
+    public int scheduleNoteOn(int out, int note, double vel, double time) 
         {
         int id = noteID++;
         scheduleNoteOn(out, note, vel, time, id);
@@ -764,7 +774,7 @@ public abstract class Clip
         this is because it can go above 127 or between 0.0 and 1.0 if multiplied by various 
         gains, and then returned to reasonable values.  Ultimately it will be floored 
         to an int. NOTE: this is rarely called, at present only by Filter's Delay function to delay notes even beyond the end of the clip. */
-    public void scheduleNoteOn(int out, int note, double vel, int time, int id) 
+    public void scheduleNoteOn(int out, int note, double vel, double time, int id) 
         {
         if (seq.root == this) seq.scheduleNoteOn(out, note, vel, time);
         else parent.scheduleNoteOn(out, note, vel, time, id); 
@@ -775,7 +785,7 @@ public abstract class Clip
         this is because it can go above 127 or between 0.0 and 1.0 if multiplied by various 
         gains, and then returned to reasonable values.  Ultimately it will be floored 
         to an int. */
-    public void scheduleNoteOff(int out, int note, double vel, int time, int id) 
+    public void scheduleNoteOff(int out, int note, double vel, double time, int id) 
         {
         if (seq.root == this) seq.scheduleNoteOff(out, note, vel, time);
         else parent.scheduleNoteOff(out, note, vel, time, id); 
@@ -911,7 +921,7 @@ public abstract class Clip
         this is because it can go above 127 or between 0.0 and 1.0 if multiplied by various 
         gains, and then returned to reasonable values.  Ultimately it will be floored 
         to an int. NOTE: this is rarely called, at present only by Filter's Delay function to delay notes even beyond the end of the clip. */
-    public int sendScheduleNoteOn(int out, int note, double vel, int time) 
+    public int sendScheduleNoteOn(int out, int note, double vel, double time) 
         {
         int id = noteID++;
         sendScheduleNoteOn(out, note, vel, time, id);
@@ -923,7 +933,7 @@ public abstract class Clip
         this is because it can go above 127 or between 0.0 and 1.0 if multiplied by various 
         gains, and then returned to reasonable values.  Ultimately it will be floored 
         to an int. NOTE: this is rarely called, at present only by Filter's Delay function to delay notes even beyond the end of the clip. */
-    public void sendScheduleNoteOn(int out, int note, double vel, int time, int id) 
+    public void sendScheduleNoteOn(int out, int note, double vel, double time, int id) 
         {
         if (seq.root == this) seq.scheduleNoteOn(out, note, vel, time);
         else parent.scheduleNoteOn(out, note, vel, time, id); 
@@ -934,7 +944,7 @@ public abstract class Clip
         this is because it can go above 127 or between 0.0 and 1.0 if multiplied by various 
         gains, and then returned to reasonable values.  Ultimately it will be floored 
         to an int. */
-    public void sendScheduleNoteOff(int out, int note, double vel, int time, int id) 
+    public void sendScheduleNoteOff(int out, int note, double vel, double time, int id) 
         {
         if (seq.root == this) seq.scheduleNoteOff(out, note, vel, time);
         else parent.scheduleNoteOff(out, note, vel, time, id); 
