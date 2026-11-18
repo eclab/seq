@@ -464,7 +464,7 @@ We'll discuss the Root Arguments later in Section~\ref{parameters}.  However we 
 
 The MIDI Menu is where you set up MIDI to play and record.  First, you with {\bf Set MIDI Devices}, you can set up to 16 {\bf Outputs} and up to four {\bf Inputs} in your patch.  Each Input or Output is a combination of a MIDI Device and a Channel.  Once you have set up an input or output, it appears as an option in device selectors for Motifs which input or output MIDI.  Inputs and Outputs also have {\bf Nicknames}.  If you give an Input or Output a Nickname, the Nickname will appear in the selectors for various Features instead of the device name.  You get rid a Nickname by deleting the text in its text box.  Different patches can have different Nicknames.  Finally, each device has a {\bf Clock} setting.  The output devices can each be set to emit MIDI clock (if Seq is doing that\,---\,see the Transport earlier).  And you can select exactly one input device to receive MIDI clock (again, if Seq is doing that: at present Seq does not have this ability, but will later).
 
-When you select {\it Set} to save your choices, the Inputs and Outputs are saved not only with your patch, but also to global preferences so you next time you create a patch they'll be set by default.  You can optionally select {\it Reload}, which reloads the Inputs and Outputs from your patch, clearing the changes you just made.  If you load a patch, its current Inputs and Outputs will be loaded, overriding your defaults.
+The MIDI Menu tries to load the device settings you have saved with your sequence.  If you have a new sequence, it will load from your global preferences the settings you had last set.  If you want to use the global preferences instead of those saved with your sequence, select {\it From Prefs} and they'll get loaded instead (your nicknames will be preserved).  If you mess things up, you can just select {\it Reload}, which reloads the Inputs and Outputs from your sequence, clearing the changes you just made.  When you select {\it Set} to save your choices, the Inputs and Outputs are saved not only with your patch, but also to global preferences so you next time you create a new patch they'll be set by default.  
 
 You can also {\bf Panic}.  This sends an {\bf All Sounds Off} and an {\bf All Notes Off} to every setup device in order to quiet MIDI devices with stuck notes.
 
@@ -847,7 +847,7 @@ Each Child in the Child Motifs can have a {\bf Nickname}, set in its Child Inspe
 
 When a Child finishes playing once, we can immediately go on to whatever is next to do, or we can first wait until some quantized time boundary (16th note, quarter note, or measure) before doing so.  This is set in the Inspector as {\bf End Quantization}.
 
-When a Child is played, it is played once, and then for some number of additional iterations or {\bf Initial Repeats}.  You can set this value in the Inspector.  Thereafter, we flip a coin of {\bf Repeat Probability}, and each time it comes up heads, we play the Child once more. When it comes up tails, we stop playing the child, and go on to the next step (starting playing some other child, or finishing).  These two values are also displayed in the Child in the list, along with the number of iterations performed so far.
+When a Child is played, it is played for some number of {\bf Iterations}.  You can set this value in the Inspector.  Thereafter, we flip a coin of {\bf Repeat Probability}, and each time it comes up heads, we play the Child once more. When it comes up tails, we stop playing the child, and go on to the next step (starting playing some other child, or finishing).  These two values are also displayed in the Child in the list, along with the number of iterations performed so far.
 
 Alternatively if you select {\bf Until Trigger 8}, both Repeats features are ignored and the Child  will repeat forever until the Series receives a Trigger on Parameter 8.  (For discussion of Parameters, see Section~\ref{parameters}).
 
@@ -1003,7 +1003,7 @@ Some nodes take up time while playing: for example, a Notes object will take tim
 
 Each Child has a {\bf Nickname} that you can set in its Inspector to make it easier to read.
 
-While playing, a Child is played once, then played additional iterations, as designated by its {\bf Initial Repeats}.  Thereafter we flip a coin with a {\bf Repeat Probability} and each time it comes up heads, we play the Child again.  When it comes up tails, we stop playing the Child.
+While playing, a Child is played for some number of {\bf Iterations}, which you can set.  Thereafter we flip a coin with a {\bf Repeat Probability} and each time it comes up heads, we play the Child again.  When it comes up tails, we stop playing the Child.
 
 Alternatively if you select {\bf Until Trigger 8}, both Repeats features are ignored and the Child  will repeat forever until the Series receives a Trigger on Parameter 8.  (For discussion of Parameters, see Section~\ref{parameters}).
 
