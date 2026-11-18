@@ -12,12 +12,11 @@ import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
 import java.util.concurrent.locks.*;
+import seq.motif.parallel.*;
 import seq.motif.parallel.gui.*;
 
 public class ModulationInspector extends WidgetList
     {
-    public static final double MAX_RATE = 16.0;
-
     public static final String[] RATE_OPTIONS = ParallelChildInspector.RATE_OPTIONS; 
     public static final double[] RATES = ParallelChildInspector.RATES;
 
@@ -122,12 +121,12 @@ public class ModulationInspector extends WidgetList
 
         repeats = new SmallDial(-1, defaults)
             {
-            protected String map(double val) { return String.valueOf((int)(val * Modulation.MAX_REPEAT_VALUE)); }
+            protected String map(double val) { return String.valueOf((int)(val * Clip.MAX_REPEAT_VALUE)); }
             public double getValue() 
                 { 
                 ReentrantLock lock = seq.getLock();
                 lock.lock();
-                try { return (Math.min(Modulation.MAX_REPEAT_VALUE, modulation.getRepeats()) / (double)Modulation.MAX_REPEAT_VALUE); }
+                try { return (Math.min(Clip.MAX_REPEAT_VALUE, modulation.getRepeats()) / (double)Clip.MAX_REPEAT_VALUE); }
                 finally { lock.unlock(); }
                 }
                     
@@ -136,7 +135,7 @@ public class ModulationInspector extends WidgetList
                 if (seq == null) return;
                 ReentrantLock lock = seq.getLock();
                 lock.lock();
-                try { modulation.setRepeats((int)(val * Modulation.MAX_REPEAT_VALUE)); }
+                try { modulation.setRepeats((int)(val * Clip.MAX_REPEAT_VALUE)); }
                 finally { lock.unlock(); }
                 modulationui.updateText();
                 }
@@ -162,7 +161,7 @@ public class ModulationInspector extends WidgetList
             };
         repeats.setToolTipText(INITIAL_REPEATS_TOOLTIP);
 
-        rate = new SmallDial(modulation.getRate() / MAX_RATE, defaults)
+        rate = new SmallDial(modulation.getRate() / Clip.MAX_RATE, defaults)
             {
             public String map(double d)
                 {
@@ -172,7 +171,7 @@ public class ModulationInspector extends WidgetList
                 { 
                 ReentrantLock lock = seq.getLock();
                 lock.lock();
-                try { return modulation.getRate() / MAX_RATE; }
+                try { return modulation.getRate() / Clip.MAX_RATE; }
                 finally { lock.unlock(); }
                 }
             public void setValue(double val) 
@@ -180,7 +179,7 @@ public class ModulationInspector extends WidgetList
                 if (seq == null) return;
                 ReentrantLock lock = seq.getLock();
                 lock.lock();
-                try { modulation.setRate(val * MAX_RATE);}
+                try { modulation.setRate(val * Clip.MAX_RATE);}
                 finally { lock.unlock(); }
                 }
             public void setDefault(int val) 
@@ -215,14 +214,14 @@ public class ModulationInspector extends WidgetList
             };
         ratePresets.setToolTipText(MIDI_CHANGES_RATE_PRESETS_TOOLTIP);
 
-        transpose = new SmallDial(modulation.getTranspose() / (double)Modulation.MAX_TRANSPOSE / 2.0, defaults)
+        transpose = new SmallDial(modulation.getTranspose() / (double)Clip.MAX_TRANSPOSE / 2.0, defaults)
             {
-            protected String map(double val) { return String.valueOf((int)(val * 2 * Modulation.MAX_TRANSPOSE) - Modulation.MAX_TRANSPOSE); }
+            protected String map(double val) { return String.valueOf((int)(val * 2 * Clip.MAX_TRANSPOSE) - Clip.MAX_TRANSPOSE); }
             public double getValue() 
                 { 
                 ReentrantLock lock = seq.getLock();
                 lock.lock();
-                try { double d = modulation.getTranspose();  if (d < 0) return 0;  else return d / (double)Modulation.MAX_TRANSPOSE / 2.0; }
+                try { double d = modulation.getTranspose();  if (d < 0) return 0;  else return d / (double)Clip.MAX_TRANSPOSE / 2.0; }
                 finally { lock.unlock(); }
                 }
             public void setValue(double val) 
@@ -230,7 +229,7 @@ public class ModulationInspector extends WidgetList
                 if (seq == null) return;
                 ReentrantLock lock = seq.getLock();
                 lock.lock();
-                try { modulation.setTranspose((int)(val * 2 * Modulation.MAX_TRANSPOSE)); }
+                try { modulation.setTranspose((int)(val * 2 * Clip.MAX_TRANSPOSE)); }
                 finally { lock.unlock(); }
                 }
             public void setDefault(int val) 
@@ -252,14 +251,14 @@ public class ModulationInspector extends WidgetList
             };
         transpose.setToolTipText(MIDI_CHANGES_TRANSPOSE_TOOLTIP);
 
-        gain = new SmallDial(modulation.getGain() / Modulation.MAX_GAIN, defaults)
+        gain = new SmallDial(modulation.getGain() / Clip.MAX_GAIN, defaults)
             {
-            protected String map(double val) { return super.map(val * Modulation.MAX_GAIN); }
+            protected String map(double val) { return super.map(val * Clip.MAX_GAIN); }
             public double getValue() 
                 { 
                 ReentrantLock lock = seq.getLock();
                 lock.lock();
-                try { return modulation.getGain() / Modulation.MAX_GAIN; }
+                try { return modulation.getGain() / Clip.MAX_GAIN; }
                 finally { lock.unlock(); }
                 }
             public void setValue(double val) 
@@ -267,7 +266,7 @@ public class ModulationInspector extends WidgetList
                 if (seq == null) return;
                 ReentrantLock lock = seq.getLock();
                 lock.lock();
-                try { modulation.setGain(val * Modulation.MAX_GAIN); }
+                try { modulation.setGain(val * Clip.MAX_GAIN); }
                 finally { lock.unlock(); }
                 }
             public void setDefault(int val) 

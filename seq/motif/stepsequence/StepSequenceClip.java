@@ -4,6 +4,7 @@ import seq.engine.*;
 import java.util.*;
 import javax.sound.midi.*;
 import java.util.concurrent.*;
+import seq.util.*;
 
 /* 
    Copyright 2024 by Sean Luke and George Mason University
@@ -32,6 +33,9 @@ public class StepSequenceClip extends Clip
     int iteration = 0;
     int trackNoteRecording = OFF;
     int trackVelocityRecording = OFF;
+    
+    // Our Note On Delay Heap
+    Heap noteOn = new Heap();
                 
     public StepSequenceClip(Seq seq, Motif motif, Clip parent)
         {
@@ -68,8 +72,6 @@ public class StepSequenceClip extends Clip
             {
             if (dSeq.getType() == StepSequence.TYPE_NOTE)
                 {
-                //if (playingStep[track] == 15) 
-                System.err.println("Note off 16 at " + getPosition());
                 noteOff(dSeq.getFinalOut(track), trackNoteOn[track], 0x40, trackNoteID[track]);
                 }
             trackNoteOn[track] = OFF;
@@ -102,7 +104,6 @@ public class StepSequenceClip extends Clip
             int stepLen = len / numStepsInTrack;
             int step = pos * numStepsInTrack / len;
             int remainder = (pos - step * stepLen);     // compute remainder without swing
-            System.err.println("remainder " + remainder);
             int releaseTime = /*seq.getTime() +*/ remainder;        // absolute time, not relative
             
             
@@ -120,8 +121,6 @@ public class StepSequenceClip extends Clip
             
             if (dSeq.getType() == StepSequence.TYPE_NOTE)
                 {
-                //if (playingStep[track] == 15) 
-                System.err.println("Schedule Note off on 16 at " + getPosition() + " for " + releaseTime);
                 scheduleNoteOff(dSeq.getFinalOut(track), trackNoteOn[track], 0x40, releaseTime, trackNoteID[track]);
                 }
             trackNoteOn[track] = OFF;                                                                       // not sure if we should do this...
@@ -412,8 +411,8 @@ return;
                             {
                             case(StepSequence.TYPE_NOTE):        
                                 if (velocity == 0) velocity = 1;                        
-                                //if (playingStep[track] == 15) 
-                                System.err.println("Note on 16 at " + getPosition());
+
+
                                 id = noteOn(dSeq.getFinalOut(track), note, velocity);
                                 notes = true;
                                 break;

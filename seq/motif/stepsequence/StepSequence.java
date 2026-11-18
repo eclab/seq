@@ -127,6 +127,9 @@ public class StepSequence extends Motif
     int[] trackNotes;              // range 0...127 
     int[] trackParamLSBs;              // range 0...127 
     int[] trackChokes;             // range 0...(trackChokes.length) where 0 is NONE and x is trackChokes[x-1]
+    double[][] delays;				// range 0...1
+	double[] trackDelays;			// range 0...1
+	boolean[] trackDelayRandom;
     boolean[] trackExclusive;  
     int exclusivePattern;         
     double[] trackGains;   // range 0 ... MAX_GAIN
@@ -181,9 +184,15 @@ public class StepSequence extends Motif
         a = when[x];
         when[x] = when[y];
         when[y] = a;
+        double[] q = delays[x];
+        delays[x] = delays[y];
+        delays[y] = q;
         double d = trackSwings[x];
         trackSwings[x] = trackSwings[y];
         trackSwings[y] = d;
+        d = trackDelays[x];
+        trackDelays[x] = trackDelays[y];
+        trackDelays[y] = d;
         int i = trackVelocities[x];
         trackVelocities[x] = trackVelocities[y];
         trackVelocities[y] = i;
@@ -202,6 +211,9 @@ public class StepSequence extends Motif
         boolean b = trackExclusive[x];
         trackExclusive[x] = trackExclusive[y];
         trackExclusive[y] = b;
+        b = trackDelayRandom[x];
+        trackDelayRandom[x] = trackDelayRandom[y];
+        trackDelayRandom[y] = b;
         d = trackGains[x];
         trackGains[x] = trackGains[y];
         trackGains[y] = d;
@@ -251,6 +263,7 @@ public class StepSequence extends Motif
 		System.arraycopy(valueLSBs[fromtrack], from, valueLSBs[totrack], to, len);
 		System.arraycopy(flams[fromtrack], from, flams[totrack], to, len);
 		System.arraycopy(when[fromtrack], from, when[totrack], to, len);
+		System.arraycopy(delays[fromtrack], from, delays[totrack], to, len);
     	}
 
     public void addTrack(int after)         // after can be -1
@@ -310,6 +323,7 @@ public class StepSequence extends Motif
         velocities[to] = copy(velocities[from]);
         flams[to] = copy(flams[from]);
         notes[to] = copy(notes[from]);
+        delays[to] = copy(delays[from]);
         trackSwings[to] = trackSwings[from];
         trackVelocities[to] = trackVelocities[from];
         trackOuts[to] = trackOuts[from];
@@ -322,6 +336,8 @@ public class StepSequence extends Motif
         trackMuted[to] = trackMuted[from];
         trackLearning[to] = trackLearning[from];
         trackSoloed[to] = trackSoloed[from];
+        trackDelays[to] = trackDelays[from];
+        trackDelayRandom[to] = trackDelayRandom[from];
         when[to] = when[from];
         trackExclusive[to] = trackExclusive[from];
         paramLSBs[to] = copy(paramLSBs[from]);
@@ -338,6 +354,7 @@ public class StepSequence extends Motif
         other.velocities = copy(velocities);
         other.flams = copy(flams);
         other.notes = copy(notes);
+        other.delays = copy(delays);
         other.trackSwings = copy(trackSwings);
         other.trackVelocities = copy(trackVelocities);
         other.trackOuts = copy(trackOuts);
@@ -356,6 +373,8 @@ public class StepSequence extends Motif
         other.valueLSBs = copy(valueLSBs);
         other.trackParamLSBs = copy(trackParamLSBs);
         other.trackValueLSBs = copy(trackValueLSBs);
+        other.trackDelays = copy(trackDelays);
+        other.trackDelayRandom = copy(trackDelayRandom);
         return other;
         }
     
@@ -376,6 +395,7 @@ public class StepSequence extends Motif
         when = new int[numTracks][];
         paramLSBs = new int[numTracks][];
         valueLSBs = new int[numTracks][];
+        delays = new double[numTracks][];
         for(int i = 0; i < velocities.length; i++)
             {
             on[i] = new boolean[lengths[i]];
@@ -391,6 +411,7 @@ public class StepSequence extends Motif
             Arrays.fill(paramLSBs[i], DEFAULT);
             valueLSBs[i] = new int[lengths[i]];
             Arrays.fill(valueLSBs[i], DEFAULT);
+            delays[i] = new double[lengths[i]];
             }
                         
         trackSwings = new double[numTracks];
@@ -420,6 +441,8 @@ public class StepSequence extends Motif
         trackParamLSBs = new int[numTracks];
         trackValueLSBs = new int[numTracks];
         Arrays.fill(trackValueLSBs, DEFAULT);
+        trackDelays = new double[numTracks];
+        trackDelayRandom = new boolean[numTracks];
         type = TYPE_NOTE;
         }
         
@@ -476,6 +499,7 @@ public class StepSequence extends Motif
         int[][] _when = new int[numTracks][];
         int[][] _paramLSBs = new int[numTracks][];
         int[][] _valueLSBs = new int[numTracks][];
+        double[][] _delays = new double[numTracks][];
         for(int i = 0; i < Math.min(oldNumTracks,numTracks); i++) //Copy the tracks (length) that did exist
             {
             _on[i] = new boolean[velocities[i].length];
@@ -491,6 +515,7 @@ public class StepSequence extends Motif
             Arrays.fill(_paramLSBs[i], DEFAULT);
             _valueLSBs[i] = new int[when[i].length];
             Arrays.fill(_valueLSBs[i], DEFAULT);
+            _delays[i] = new double[delays[i].length];
             }
         for(int i = oldNumTracks; i < numTracks; i++)           //if increasing tracks, create empty ones
             {
@@ -507,6 +532,7 @@ public class StepSequence extends Motif
             Arrays.fill(_paramLSBs[i], DEFAULT);
             _valueLSBs[i] = new int[initialNumSteps];
             Arrays.fill(_valueLSBs[i], DEFAULT);
+            _delays[i] = new double[initialNumSteps];
             }
                         
         double[] _trackSwings = new double[numTracks];
@@ -533,6 +559,8 @@ public class StepSequence extends Motif
         Arrays.fill(_trackParamLSBs, DEFAULT);
         int[] _trackValueLSBs = new int[numTracks];
         Arrays.fill(_trackValueLSBs, DEFAULT);
+        double[] _trackDelays = new double[numTracks];
+        boolean[] _trackDelayRandom = new boolean[numTracks];
         
         // overwrite defaults with new values
         copyTo(on, _on);
@@ -542,6 +570,7 @@ public class StepSequence extends Motif
         copyTo(when, _when);
         copyTo(paramLSBs, _paramLSBs);
         copyTo(valueLSBs, _valueLSBs);
+        copyTo(delays, _delays);
         copyTo(trackSwings, _trackSwings);
         copyTo(trackVelocities, _trackVelocities);
         copyTo(trackFlams, _trackFlams);
@@ -557,6 +586,8 @@ public class StepSequence extends Motif
         copyTo(trackExclusive, _trackExclusive);
         copyTo(trackParamLSBs, _trackParamLSBs);
         copyTo(trackValueLSBs, _trackValueLSBs);
+        copyTo(trackDelays, _trackDelays);
+        copyTo(trackDelayRandom, _trackDelayRandom);
         
         // set
         on = _on;
@@ -566,6 +597,7 @@ public class StepSequence extends Motif
         when = _when;
         paramLSBs = _paramLSBs;
         valueLSBs = _valueLSBs;
+        delays = _delays;
         trackSwings = _trackSwings;
         trackVelocities = _trackVelocities;
         trackFlams = _trackFlams;
@@ -581,6 +613,8 @@ public class StepSequence extends Motif
         trackExclusive = _trackExclusive;
         trackParamLSBs = _trackParamLSBs;
         trackValueLSBs = _trackValueLSBs;
+        trackDelays = _trackDelays;
+        trackDelayRandom = _trackDelayRandom;
         }
 
     public int getInitialNumSteps() { return initialNumSteps; }
@@ -616,6 +650,9 @@ public class StepSequence extends Motif
         Arrays.fill(newValueLSBs, DEFAULT);
         System.arraycopy(valueLSBs[track], 0, newValueLSBs, 0, Math.min(valueLSBs[track].length, newValueLSBs.length));
         valueLSBs[track] = newValueLSBs;
+        double[] newDelays = new double[len];
+        System.arraycopy(delays[track], 0, newDelays, 0, Math.min(delays[track].length, newDelays.length));
+        delays[track] = newDelays;
 
         incrementVersion();
         }
@@ -686,6 +723,10 @@ public class StepSequence extends Motif
     public void setTrackParamLSB(int track, int val) { trackParamLSBs[track] = val; }
     public int getTrackValueLSB(int track) { return trackValueLSBs[track]; }
     public void setTrackValueLSB(int track, int val) { trackValueLSBs[track] = val; }
+    public double getTrackDelays(int track) { return trackDelays[track]; }
+    public void setTrackDelays(int track, double val) { trackDelays[track] = val; }
+    public boolean getTrackDelayRandom(int track) { return trackDelayRandom[track]; }
+    public void setTrackDelayRandom(int track, boolean val) { trackDelayRandom[track] = val; }
     
     public void setTrackSoloed(int track, boolean val)
         {
@@ -736,7 +777,10 @@ public class StepSequence extends Motif
     public int getValueLSB(int track, int step) { return valueLSBs[track][step]; }
     public void setValueLSB(int track, int step, int val) { valueLSBs[track][step] = val; }
     public int getFinalValueLSB(int track, int step) { int lsb = valueLSBs[track][step]; return (lsb == DEFAULT) ? getFinalValueLSB(track) : lsb; }
-
+	public double getDelay(int track, int step) { return delays[track][step]; }
+	public void setDelay(int track, int step, double val) { delays[track][step] = val; }
+	public double getFinalDelay(int track, int step) { double d = delays[track][step]; return ( d == DEFAULT) ? getTrackDelays(track) : d; }
+	
     public int getFullParam(int track, int step)
         {
         switch(type)
@@ -1003,6 +1047,7 @@ public class StepSequence extends Motif
         if (aa != null) paramLSBs = JSONToIntArray2(aa);
         JSONArray a = obj.optJSONArray("vlsbs");
         if (aa != null) valueLSBs = JSONToIntArray2(aa);
+        delays = JSONToDoubleArray2(obj.getJSONArray("delays"));
         trackSwings = JSONToDoubleArray(obj.getJSONArray("trackswings"));
         trackGains = JSONToDoubleArray(obj.getJSONArray("trackgains"));
         trackExclusive = JSONToBooleanArray(obj.getJSONArray("trackexclusive"));
@@ -1016,12 +1061,20 @@ public class StepSequence extends Motif
         trackChokes = JSONToIntArray(obj.getJSONArray("trackchokes"));
         trackWhen = JSONToIntArray(obj.getJSONArray("trackwhen"));
         trackNames = JSONToStringArray(obj.getJSONArray("tracknames"));
+        // these must be opt, they're older
+        JSONArray ar = obj.optJSONArray("trackdelays");
+        if (ar == null) trackDelays = JSONToDoubleArray(ar);
+        else trackDelays = new double[velocities.length];
+        ar = obj.optJSONArray("trackdelayrandom");
+        if (ar == null) trackDelayRandom = JSONToBooleanArray(ar);
+        else trackDelayRandom = new boolean[velocities.length];
+
         aa = obj.optJSONArray("tplsbs");
         if (aa != null) trackParamLSBs = JSONToIntArray(aa);
         aa = obj.optJSONArray("tvlsbs");
         if (aa != null) trackValueLSBs = JSONToIntArray(aa);
         }
-        
+                
     public void save(JSONObject obj) throws JSONException
         {
         obj.put("on", booleanToJSONArray2(on));
@@ -1033,14 +1086,15 @@ public class StepSequence extends Motif
         obj.put("controlin", getControlIn());
         obj.put("controlout", getControlOut());
         obj.put("controldevice", getControlDevice());
-        obj.put("atracksoloed", isATrackSoloed());
-        
+        obj.put("atracksoloed", isATrackSoloed());        
         obj.put("notes", intToJSONArray2(notes));
         obj.put("velocities", intToJSONArray2(velocities));
         obj.put("flams", intToJSONArray2(flams));
         obj.put("when", intToJSONArray2(when));
         obj.put("plsbs", intToJSONArray2(paramLSBs));
         obj.put("vlsbs", intToJSONArray2(valueLSBs));
+        obj.put("delays", doubleToJSONArray2(delays));
+        
         obj.put("trackswings", doubleToJSONArray(trackSwings));
         obj.put("trackgains", doubleToJSONArray(trackGains));
         obj.put("trackexclusive", booleanToJSONArray(trackExclusive));
@@ -1056,52 +1110,10 @@ public class StepSequence extends Motif
         obj.put("tracknames", stringToJSONArray(trackNames));
         obj.put("tplsbs", intToJSONArray(trackParamLSBs));
         obj.put("tvlsbs", intToJSONArray(trackValueLSBs));
+        obj.put("trackdelays", doubleToJSONArray(trackDelays));
+        obj.put("trackdelayrandom", booleanToJSONArray(trackDelayRandom));
         }
 
-
-    public static void copyTo(int[][] array, int[][] to) 
-        {
-        for(int i = 0; i < Math.min(array.length, to.length); i++)
-            {
-            copyTo(array[i], to[i]);
-            }
-        }
-
-    public static void copyTo(double[][] array, double[][] to) 
-        {
-        for(int i = 0; i < Math.min(array.length, to.length); i++)
-            {
-            copyTo(array[i], to[i]);
-            }
-        }
-
-    public static void copyTo(boolean[][] array, boolean[][] to) 
-        {
-        for(int i = 0; i < Math.min(array.length, to.length); i++)
-            {
-            copyTo(array[i], to[i]);
-            }
-        }
-
-    public static void copyTo(int[] array, int[] to) 
-        {
-        System.arraycopy(array, 0, to, 0, Math.min(array.length, to.length));        
-        }
-
-    public static void copyTo(double[] array, double[] to) 
-        {
-        System.arraycopy(array, 0, to, 0, Math.min(array.length, to.length));        
-        }
-
-    public static void copyTo(boolean[] array, boolean[] to) 
-        {
-        System.arraycopy(array, 0, to, 0, Math.min(array.length, to.length));        
-        }
-
-    public static void copyTo(String[] array, String[] to) 
-        {
-        System.arraycopy(array, 0, to, 0, Math.min(array.length, to.length));        
-        }
         
     static int document = 0;
     static int counter = 1;
@@ -1120,6 +1132,8 @@ public class StepSequence extends Motif
         int[] _notes = new int[len];
         int[] _paramLSBs = new int[len];
         int[] _valueLSBs = new int[len];
+        double[] _delays = new double[len];
+        
         for(int i = 0; i < len; i++)
             {
             int pos = i + rotate;
@@ -1131,6 +1145,7 @@ public class StepSequence extends Motif
             _notes[pos] = notes[track][i];
             _paramLSBs[pos] = paramLSBs[track][i];
             _valueLSBs[pos] = valueLSBs[track][i];
+            _delays[pos] = delays[track][i];
             }
         on[track] = _on;
         velocities[track] = _velocities;
@@ -1138,6 +1153,7 @@ public class StepSequence extends Motif
         notes[track] = _notes;
         paramLSBs[track] = _paramLSBs;
         valueLSBs[track] = _valueLSBs;
+        delays[track] = _delays;
         }
     
 

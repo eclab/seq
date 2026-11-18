@@ -153,7 +153,7 @@ public class ModulationButton extends MotifButton
             ModulationClip clip = ((ModulationClip)(owner.getDisplayClip()));
             if (clip != null) 
                 {
-                repeats = clip.getCorrectedValueInt(modulation.getRepeats(), Modulation.MAX_REPEAT_VALUE);
+                repeats = clip.getCorrectedValueInt(modulation.getRepeats(), Clip.MAX_REPEAT_VALUE);
                 currentRepeat = clip.getNumTimes();
                 }
             }

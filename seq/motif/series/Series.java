@@ -61,13 +61,8 @@ public class Series extends Motif
         {
         public static final int DISABLED = -1;
         
-        public static final int MAX_REPEAT_VALUE = 127;                // values go 0..127 inclusive
  
         // public static final double MAX_DELAY = 256.0;               // in beats
-        public static final int MAX_TRANSPOSE = 24;
-        public static final double MAX_GAIN = 4.0;
-        public static final double MAX_RATE = 16.0;
-        public static final double DEFAULT_RATE = 1.0;
     
         /*
           public static final int[][] scales = 
@@ -173,8 +168,8 @@ public class Series extends Motif
         int repeatAtLeast;
         double repeatProbability;
         boolean repeatUntilTrigger;
-        double rate = DEFAULT_RATE;
-        int transpose = MAX_TRANSPOSE;                                        // ranges 0 ... MAX_TRANSPOSE * 2 inclusive, representing -MAX_TRANSPOSE ... MAX_TRANSPOSE
+        double rate = 1.0;
+        int transpose = Clip.MAX_TRANSPOSE;                                        // ranges 0 ... MAX_TRANSPOSE * 2 inclusive, representing -MAX_TRANSPOSE ... MAX_TRANSPOSE
         double gain = 1;
         int out = DISABLED;
         //int length = DISABLED;
@@ -456,7 +451,7 @@ public class Series extends Motif
         d.repeatAtLeast = from.optInt("least", 0);
         d.repeatProbability = from.optDouble("prob", 0);
         d.repeatUntilTrigger = from.optBoolean("trig", false);
-        d.transpose = from.optInt("tran", Data.MAX_TRANSPOSE);
+        d.transpose = from.optInt("tran", Clip.MAX_TRANSPOSE);
         d.rate = from.optDouble("rate", 1.0);
         d.gain = from.optDouble("gain", 1.0);
         d.out = from.optInt("out", Data.DISABLED);

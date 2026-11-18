@@ -112,7 +112,7 @@ public class SeriesButton extends MotifButton
             SeriesClip clip = ((SeriesClip)(owner.getDisplayClip()));
             if (clip != null) 
                 {
-                repeats = clip.getCorrectedValueInt(data.getRepeatAtLeast(), Series.Data.MAX_REPEAT_VALUE);
+                repeats = clip.getCorrectedValueInt(data.getRepeatAtLeast(), Clip.MAX_REPEAT_VALUE);
                 probability = clip.getCorrectedValueDouble(data.getRepeatProbability());
                 if (clip.getPlayingIndex() == at)
                     {

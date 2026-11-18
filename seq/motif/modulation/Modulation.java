@@ -27,11 +27,6 @@ public class Modulation extends Motif
     public static final String CONSTANT = "Constant";
     public static final String SAME = "Same";
 
-    public static final int MAX_TRANSPOSE = 24;
-    public static final double MAX_GAIN = 4.0;
-    public static final double MAX_RATE = 16.0;
-    public static final double DEFAULT_RATE = 1.0;
-    public static final int MAX_REPEAT_VALUE = 127;                // values go 0..127 inclusive
     public static final int DISABLED = -1;
 
 
@@ -567,9 +562,9 @@ public class Modulation extends Motif
         }
     
     
-    double rate = DEFAULT_RATE;
+    double rate = 1.0;
     double gain = 1.0;
-    int transpose = MAX_TRANSPOSE;                                        // ranges 0 ... MAX_TRANSPOSE * 2 inclusive, representing -MAX_TRANSPOSE ... MAX_TRANSPOSE
+    int transpose = Clip.MAX_TRANSPOSE;                                        // ranges 0 ... MAX_TRANSPOSE * 2 inclusive, representing -MAX_TRANSPOSE ... MAX_TRANSPOSE
     int out = DISABLED;
     int repeats;
 
@@ -686,7 +681,7 @@ public class Modulation extends Motif
         setTo(obj.optInt("to", 0));
         setAlways(obj.optBoolean("always", false));
         setRate(obj.optDouble("rate", 1.0));
-        setTranspose(obj.optInt("tran", MAX_TRANSPOSE));
+        setTranspose(obj.optInt("tran", Clip.MAX_TRANSPOSE));
         setGain(obj.optDouble("gain", 1.0));
         setOut(obj.optInt("out", DISABLED));
         setRepeats(obj.optInt("repeats", 0));

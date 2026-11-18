@@ -18,21 +18,16 @@ public class Parallel extends Motif
     public static final int QUANTIZATION_SIXTEENTH = 1;
     public static final int QUANTIZATION_QUARTER = 2;
     public static final int QUANTIZATION_FOUR_QUARTERS = 3;
-
+        
     public static class Data
         {
         public static final int DISABLED = -1;
 
-        public static final int MAX_TRANSPOSE = 24;
-        public static final double MAX_GAIN = 4.0;
-        public static final double MAX_RATE = 16.0;
-        public static final double DEFAULT_RATE = 1.0;
-        
         public boolean mute = false;
         public double rate = 1;
         public int delay;
         public double probability = 1.0;
-        public int transpose = MAX_TRANSPOSE;                                   // ranges 0 ... MAX_TRANSPOSE * 2 inclusive, representing -MAX_TRANSPOSE ... MAX_TRANSPOSE
+        public int transpose = Clip.MAX_TRANSPOSE;                                   // ranges 0 ... MAX_TRANSPOSE * 2 inclusive, representing -MAX_TRANSPOSE ... MAX_TRANSPOSE
         public double gain = 1;
         public int out = DISABLED;
         int endingQuantization = QUANTIZATION_NONE;
@@ -110,7 +105,7 @@ public class Parallel extends Motif
         Data d = (Data)buildData(motif);
         d.mute = from.optBoolean("mute", false);
         d.delay = from.optInt("delay", 0);
-        d.transpose = from.optInt("tran", Data.MAX_TRANSPOSE);
+        d.transpose = from.optInt("tran", Clip.MAX_TRANSPOSE);
         d.rate = from.optDouble("rate", 1.0);
         d.gain = from.optDouble("gain", 1.0);
         d.out = from.optInt("out", Data.DISABLED);
@@ -120,7 +115,6 @@ public class Parallel extends Motif
         d.override = from.optBoolean("over", false);
         return d;
         }
-        
         
     public static final int ALL_CHILDREN = 0;
     public static final int ALL_CHILDREN_STOP_AFTER_FIRST = 17;

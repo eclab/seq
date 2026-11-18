@@ -8,6 +8,7 @@ package seq.motif.automaton.gui;
 import seq.motif.automaton.*;
 import seq.engine.*;
 import seq.gui.*;
+import seq.motif.parallel.*;
 import seq.motif.parallel.gui.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -19,8 +20,6 @@ public class AutomatonNodeInspector extends WidgetList
     public static final String[] QUANTIZATIONS = { "None", "16th Note", "Quarter Note", "Measure" };
     public static final int MAX_JOINS = 8;                      // this should be >= 2 and <= Automaton.MAX_THREADS
     
-    public static final double MAX_RATE = 16.0;
-//    public static final double MAX_RATE_LOG = Math.log(Automaton.MotifNode.MAX_RATE);
     public static final String[] RATE_OPTIONS = ParallelChildInspector.RATE_OPTIONS; 
     public static final double[] RATES = ParallelChildInspector.RATES;
 
@@ -615,14 +614,14 @@ public class AutomatonNodeInspector extends WidgetList
                     for(int i = 0; i < aux.length; i++)
                         {
                         final int _i = i;
-                        aux[i] = new SmallDial((niterate.getAux(_i) - 1) / (double)Automaton.Iterate.MAX_REPEATS, defaults)
+                        aux[i] = new SmallDial((niterate.getAux(_i) - 1) / (double)Automaton.Iterate.MAX_ITERATIONS, defaults)
                             {
-                            protected String map(double val) { return "" + (1 + (int)(val * (Automaton.Iterate.MAX_REPEATS - 1))); }
+                            protected String map(double val) { return "" + (1 + (int)(val * (Automaton.Iterate.MAX_ITERATIONS - 1))); }
                             public double getValue() 
                                 { 
                                 ReentrantLock lock = seq.getLock();
                                 lock.lock();
-                                try { return (niterate.getAux(_i) - 1) / (double)(Automaton.Iterate.MAX_REPEATS - 1); }
+                                try { return (niterate.getAux(_i) - 1) / (double)(Automaton.Iterate.MAX_ITERATIONS - 1); }
                                 finally { lock.unlock(); }
                                 }
                             public void setValue(double val) 
@@ -630,7 +629,7 @@ public class AutomatonNodeInspector extends WidgetList
                                 if (seq == null) return;
                                 ReentrantLock lock = seq.getLock();
                                 lock.lock();
-                                try { niterate.setAux(_i, 1 + (int)(val * (Automaton.Iterate.MAX_REPEATS - 1)));  }
+                                try { niterate.setAux(_i, 1 + (int)(val * (Automaton.Iterate.MAX_ITERATIONS - 1)));  }
                                 finally { lock.unlock(); }
                                 }
                             public void setDefault(int val) 
@@ -800,14 +799,14 @@ public class AutomatonNodeInspector extends WidgetList
 
                     typeName = new JLabel(motifnode.getMotif().getName());
 
-                    repeats = new SmallDial(motifnode.getRepeats() / (double)Automaton.MotifNode.MAX_REPEATS, defaults)
+                    repeats = new SmallDial(motifnode.getRepeats() / (double)Clip.MAX_REPEAT_VALUE, defaults)
                         {
-                        protected String map(double val) { return "" + (int)(val * Automaton.MotifNode.MAX_REPEATS); }
+                        protected String map(double val) { return "" + (int)(1 + val * Clip.MAX_REPEAT_VALUE); }
                         public double getValue() 
                             { 
                             ReentrantLock lock = seq.getLock();
                             lock.lock();
-                            try { return motifnode.getRepeats() / (double)Automaton.MotifNode.MAX_REPEATS; }
+                            try { return motifnode.getRepeats() / (double)Clip.MAX_REPEAT_VALUE; }
                             finally { lock.unlock(); }
                             }
                         public void setValue(double val) 
@@ -815,7 +814,7 @@ public class AutomatonNodeInspector extends WidgetList
                             if (seq == null) return;
                             ReentrantLock lock = seq.getLock();
                             lock.lock();
-                            try { motifnode.setRepeats((int)(val * Automaton.MotifNode.MAX_REPEATS));  }
+                            try { motifnode.setRepeats((int)(val * Clip.MAX_REPEAT_VALUE));  }
                             finally { lock.unlock(); }
                             }
                         public void setDefault(int val) 
@@ -906,55 +905,7 @@ public class AutomatonNodeInspector extends WidgetList
                         });
                     quantization.setToolTipText(MOTIF_QUANTIZATION_TOOLTIP);
 
-                    // This requires some explanation.  We are mapping the values we receive (0...1) in the Dial
-                    // into values 0.0625...16 using an exponential mapping.  However we also store negative values for
-                    // defaults.  This causes problems when we're queried for our value, but we're currently negative so
-                    // we compute the log of a negative value.  So instead here, in the initialization and in getValue(),
-                    // we return DEFAULT_RATE instead.   This issue doesn't come up when just doing 0...1 as normal.
-                    /*
-                      double d = motifnode.getRate(); 
-                      if (d < 0) d = Automaton.MotifNode.DEFAULT_RATE;
-                      rate = new SmallDial((Math.log(d) + MAX_RATE_LOG) / MAX_RATE_LOG / 2.0, defaults)
-                      {
-                      protected String map(double val) 
-                      {
-                      double d = Math.exp(val * 2 * MAX_RATE_LOG - MAX_RATE_LOG);
-                      return super.map(d);
-                      }
-                      public double getValue() 
-                      { 
-                      ReentrantLock lock = seq.getLock();
-                      lock.lock();
-                      try { double d = motifnode.getRate(); if (d < 0) return Automaton.MotifNode.DEFAULT_RATE; else return (Math.log(d) + MAX_RATE_LOG) / MAX_RATE_LOG / 2.0;}
-                      finally { lock.unlock(); }
-                      }
-                      public void setValue(double val) 
-                      { 
-                      if (seq == null) return;
-                      ReentrantLock lock = seq.getLock();
-                      lock.lock();
-                      try { motifnode.setRate(Math.exp(val * 2 * MAX_RATE_LOG - MAX_RATE_LOG));}
-                      finally { lock.unlock(); }
-                      }
-                      public void setDefault(int val) 
-                      { 
-                      ReentrantLock lock = seq.getLock();
-                      lock.lock();
-                      try { if (val != SmallDial.NO_DEFAULT) motifnode.setRate(-(val + 1)); }
-                      finally { lock.unlock(); }
-                      owner.updateText();                  // FIXME: is this needed?
-                      }
-    
-                      public int getDefault()
-                      {
-                      ReentrantLock lock = seq.getLock();
-                      lock.lock();
-                      try { double val = motifnode.getRate(); return (val < 0 ? -(int)(val + 1) : SmallDial.NO_DEFAULT); }
-                      finally { lock.unlock(); }
-                      }
-                      };
-                    */
-                    rate = new SmallDial(motifnode.getRate() / MAX_RATE, defaults)
+                    rate = new SmallDial(motifnode.getRate() / Clip.MAX_RATE, defaults)
                         {
                         public String map(double d)
                             {
@@ -964,7 +915,7 @@ public class AutomatonNodeInspector extends WidgetList
                             { 
                             ReentrantLock lock = seq.getLock();
                             lock.lock();
-                            try { return motifnode.getRate() / MAX_RATE; }
+                            try { return motifnode.getRate() / Clip.MAX_RATE; }
                             finally { lock.unlock(); }
                             }
                         public void setValue(double val) 
@@ -972,7 +923,7 @@ public class AutomatonNodeInspector extends WidgetList
                             if (seq == null) return;
                             ReentrantLock lock = seq.getLock();
                             lock.lock();
-                            try { motifnode.setRate(val * MAX_RATE);}
+                            try { motifnode.setRate(val * Clip.MAX_RATE);}
                             finally { lock.unlock(); }
                             }
                         public void setDefault(int val) 
@@ -1007,14 +958,14 @@ public class AutomatonNodeInspector extends WidgetList
                         };
                     ratePresets.setToolTipText(MIDI_CHANGES_RATE_PRESETS_TOOLTIP);
 
-                    transpose = new SmallDial(motifnode.getTranspose() / (double)Automaton.MotifNode.MAX_TRANSPOSE / 2.0, defaults)
+                    transpose = new SmallDial(motifnode.getTranspose() / (double)Clip.MAX_TRANSPOSE / 2.0, defaults)
                         {
-                        protected String map(double val) { return String.valueOf((int)(val * 2 * Automaton.MotifNode.MAX_TRANSPOSE) - Automaton.MotifNode.MAX_TRANSPOSE); }
+                        protected String map(double val) { return String.valueOf((int)(val * 2 * Clip.MAX_TRANSPOSE) - Clip.MAX_TRANSPOSE); }
                         public double getValue() 
                             { 
                             ReentrantLock lock = seq.getLock();
                             lock.lock();
-                            try { double d = motifnode.getTranspose();  if (d < 0) return 0;  else return d / (double)Automaton.MotifNode.MAX_TRANSPOSE / 2.0; }
+                            try { double d = motifnode.getTranspose();  if (d < 0) return 0;  else return d / (double)Clip.MAX_TRANSPOSE / 2.0; }
                             finally { lock.unlock(); }
                             }
                         public void setValue(double val) 
@@ -1022,7 +973,7 @@ public class AutomatonNodeInspector extends WidgetList
                             if (seq == null) return;
                             ReentrantLock lock = seq.getLock();
                             lock.lock();
-                            try { motifnode.setTranspose((int)(val * 2 * Automaton.MotifNode.MAX_TRANSPOSE)); }
+                            try { motifnode.setTranspose((int)(val * 2 * Clip.MAX_TRANSPOSE)); }
                             finally { lock.unlock(); }
                             }
                         public void setDefault(int val) 
@@ -1044,14 +995,14 @@ public class AutomatonNodeInspector extends WidgetList
                         };
                     transpose.setToolTipText(MIDI_CHANGES_TRANSPOSE_TOOLTIP);
 
-                    gain = new SmallDial(motifnode.getGain() / Automaton.MotifNode.MAX_GAIN, defaults)
+                    gain = new SmallDial(motifnode.getGain() / Clip.MAX_GAIN, defaults)
                         {
-                        protected String map(double val) { return super.map(val * Automaton.MotifNode.MAX_GAIN); }
+                        protected String map(double val) { return super.map(val * Clip.MAX_GAIN); }
                         public double getValue() 
                             { 
                             ReentrantLock lock = seq.getLock();
                             lock.lock();
-                            try { return motifnode.getGain() / Automaton.MotifNode.MAX_GAIN; }
+                            try { return motifnode.getGain() / Clip.MAX_GAIN; }
                             finally { lock.unlock(); }
                             }
                         public void setValue(double val) 
@@ -1059,7 +1010,7 @@ public class AutomatonNodeInspector extends WidgetList
                             if (seq == null) return;
                             ReentrantLock lock = seq.getLock();
                             lock.lock();
-                            try { motifnode.setGain(val * Automaton.MotifNode.MAX_GAIN); }
+                            try { motifnode.setGain(val * Clip.MAX_GAIN); }
                             finally { lock.unlock(); }
                             }
                         public void setDefault(int val) 
@@ -1112,7 +1063,7 @@ public class AutomatonNodeInspector extends WidgetList
                     ratePanel.setToolTipText(MIDI_CHANGES_RATE_TOOLTIP);
 
                 
-                    strs = new String[] { "Type", "Nickname", "Initial Repeats", "Repeat Probability", "Quantization", "MIDI Changes", "Rate", "Transpose",  "Gain", "Out" };
+                    strs = new String[] { "Type", "Nickname", "Iterations", "Repeat Probability", "Quantization", "MIDI Changes", "Rate", "Transpose",  "Gain", "Out" };
                     comps = new JComponent[] 
                         {
                         typeName,
@@ -1195,12 +1146,11 @@ public class AutomatonNodeInspector extends WidgetList
     static final String NICKNAME_TOOLTIP = "<html><b>Nickname</b><br>" +
         "Sets the nickname of the node, which will appear as a label beneath its icon.</html>";
 
-    static final String MOTIF_INITIAL_REPEATS_TOOLTIP = "<html><b>Initial Repeats</b><br>" +
-        "Sets how often the motif node will repeat before transitioning to the next node.<br><br>" + 
-        "Repeating works as follows:" +
+    static final String MOTIF_INITIAL_REPEATS_TOOLTIP = "<html><b>Iterations</b><br>" +
+        "Sets how often the motif node will play, over and over, before transitioning to the next node.<br><br>" + 
+        "Iterating works as follows:" +
         "<ol>" +
-        "<li>The motif node is played once." +
-        "<li>Then the motif node is played <b>Initial Repeats</b> more times." +
+        "<li>The motif node is played <b>Iterations</b> times." +
         "<li>Then a coin is flipped repeatedly with <b>Repeat Probability</b> of being heads.<br>" +
         "If it comes up heads <i>N</i> times before the first tails, then the motif node is<br>" +
         "played <i>N</i> more times." + 
@@ -1211,10 +1161,9 @@ public class AutomatonNodeInspector extends WidgetList
         
     static final String MOTIF_REPEAT_PROBABILITY_TOOLTIP = "<html><b>Repeat Probability</b><br>" +
         "Sets how often the motif node will repeat before transitioning to the next node.<br><br>" + 
-        "Repeating works as follows:" +
+        "Iterating works as follows:" +
         "<ol>" +
-        "<li>The motif node is played once." +
-        "<li>Then the motif node is played <b>Initial Repeats</b> more times." +
+        "<li>The motif node is played <b>Iterations</b> times." +
         "<li>Then a coin is flipped repeatedly with <b>Repeat Probability</b> of being heads.<br>" +
         "If it comes up heads <i>N</i> times before the first tails, then the motif node is<br>" +
         "played <i>N</i> more times." + 
@@ -1225,11 +1174,10 @@ public class AutomatonNodeInspector extends WidgetList
 
     static final String MOTIF_UNTIL_TRIGGER_8_TOOLTIP = "<html><b>Until Trigger 8</b><br>" +
         "If Checked, when a 1.0 is sent to <b>Parameter 8</b>, the motif node will transition to<br>" + 
-        "the next node regardless of the number of <b>initial repeats</b> or the <b>repeat probability</b>." + 
-        "Repeating works as follows:" +
+        "the next node regardless of the number of <b>iterations</b> or the <b>repeat probability</b>." + 
+        "Iterating works as follows:" +
         "<ol>" +
-        "<li>The motif node is played once." +
-        "<li>Then the motif node is played <b>Initial Repeats</b> more times." +
+        "<li>The motif node is played <b>Iterations</b> times." +
         "<li>Then a coin is flipped repeatedly with <b>Repeat Probability</b> of being heads.<br>" +
         "If it comes up heads <i>N</i> times before the first tails, then the motif node is<br>" +
         "played <i>N</i> more times." + 

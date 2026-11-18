@@ -83,12 +83,7 @@ public class Select extends Motif
         {
         public static final int DISABLED = -1;
         
-        public static final int MAX_TRANSPOSE = 24;
-        public static final double MAX_GAIN = 4.0;
-        public static final double MAX_RATE = 16.0;
-        public static final double DEFAULT_RATE = 1.0;
-
-        public int transpose = MAX_TRANSPOSE;                                   // ranges 0 ... MAX_TRANSPOSE * 2 inclusive, representing -MAX_TRANSPOSE ... MAX_TRANSPOSE
+        public int transpose = Clip.MAX_TRANSPOSE;                                   // ranges 0 ... MAX_TRANSPOSE * 2 inclusive, representing -MAX_TRANSPOSE ... MAX_TRANSPOSE
         public double rate = 1;
         public double gain = 1;
         public int out = DISABLED;
@@ -132,7 +127,7 @@ public class Select extends Motif
     protected Object loadData(Motif motif, JSONObject from) 
         { 
         Data d = (Data)buildData(motif);
-        d.transpose = from.optInt("tran", Data.MAX_TRANSPOSE);
+        d.transpose = from.optInt("tran", Clip.MAX_TRANSPOSE);
         d.rate = from.optDouble("rate", 1.0);
         d.gain = from.optDouble("gain", 1.0);
         d.out = from.optInt("out", Data.DISABLED);

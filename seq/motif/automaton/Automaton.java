@@ -510,7 +510,7 @@ public class Automaton extends Motif
         output, we either STOP and not transition any more (the thread dies) or we wrap back around to the first input. */
     public static class Iterate extends Node
         {
-    	public static final int MAX_REPEATS = 64;
+    	public static final int MAX_ITERATIONS = 64;
 		boolean loop;
 		boolean local;
         
@@ -536,7 +536,7 @@ public class Automaton extends Motif
                 {
                 if (out[i] != null) 
                     {
-                    correctedAux[i] = clip.getCorrectedValueInt((int)aux[i], MAX_REPEATS);
+                    correctedAux[i] = clip.getCorrectedValueInt((int)aux[i], MAX_ITERATIONS);
                     total += correctedAux[i];
                     }
                 }
@@ -591,14 +591,9 @@ public class Automaton extends Motif
         public static final int QUANTIZATION_FOUR_QUARTERS = 3;
         public static final int[] QUANTIZATIONS = { 1,  Seq.PPQ / 4, Seq.PPQ, Seq.PPQ * 4 };
     
-    	public static final int MAX_REPEATS = 64;
-        public static final int MAX_TRANSPOSE = 24;
-        public static final double MAX_GAIN = 4.0;
-        public static final double MAX_RATE = 16.0;
-        public static final double DEFAULT_RATE = 1.0;
         public static final int DISABLED = -1;
 
-        public int transpose = MAX_TRANSPOSE;                                   // ranges 0 ... MAX_TRANSPOSE * 2 inclusive, representing -MAX_TRANSPOSE ... MAX_TRANSPOSE
+        public int transpose = Clip.MAX_TRANSPOSE;                                   // ranges 0 ... MAX_TRANSPOSE * 2 inclusive, representing -MAX_TRANSPOSE ... MAX_TRANSPOSE
         public double rate = 1;
         public double gain = 1;
         public int outMIDI = DISABLED;		// It's called outMIDI so as not to be confused with Node.out
@@ -667,7 +662,7 @@ public class Automaton extends Motif
             repeatProbability = from.optDouble("prob", 0.0);
             repeatUntilTrigger = from.optBoolean("trig", false);
             quantization = from.optInt("quant", QUANTIZATION_SIXTEENTH);
-        transpose = from.optInt("tran", MotifNode.MAX_TRANSPOSE);
+        transpose = from.optInt("tran", Clip.MAX_TRANSPOSE);
         rate = from.optDouble("rate", 1.0);
         gain = from.optDouble("gain", 1.0);
         outMIDI = from.optInt("outm", DISABLED);
