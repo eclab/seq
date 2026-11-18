@@ -195,8 +195,16 @@ public class EventUI extends JComponent
         // Center y ranges from HEIGHT / 2 to bounds.height - HEIGHT/2 corresponding to the value
         int computedY = HEIGHT / 2 + (int)((parameteruiHeight - HEIGHT) * (1.0 - (value < 0 ? 0.5 : value)));
 
+		// compute X
+		// We need to adjust X such that it's still visible on-screen if it's at timestep 0
+		int computedX = (int)(when / getGridUI().getScale());
+		if (computedX < WIDTH / 2)
+			{
+			computedX = WIDTH / 2;
+			}
+
         // We subtract WIDTH / 2 to center it
-        setBounds((int)(when / getGridUI().getScale()) - WIDTH / 2, computedY - HEIGHT / 2, WIDTH, HEIGHT);
+        setBounds(computedX - WIDTH / 2, computedY - HEIGHT / 2, WIDTH, HEIGHT);
         }
         
         
@@ -503,7 +511,7 @@ public class EventUI extends JComponent
         bounds.x = 0;
         bounds.y = 0;
         bounds.height = HEIGHT;
-        
+
         if (polyATPitch >= 0)
             {
             if (altOut)
