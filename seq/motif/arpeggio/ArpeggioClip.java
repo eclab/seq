@@ -352,7 +352,7 @@ public class ArpeggioClip extends Clip
             }
         }
         
-    public void scheduleNoteOff(int out, int note, double vel, int time, int id) 
+    public void scheduleNoteOff(int out, int note, double vel, double time, int id) 
         {
         Arpeggio arp = (Arpeggio)getMotif();
         if (isActive() && (arp.isOmni() || out == arp.getOut()))                // if we're not active, send the note to our parent
@@ -360,7 +360,7 @@ public class ArpeggioClip extends Clip
             // We're merging the time with the noteOffCounter.  This allows us to still extract the
             // exact time (by dividing by Integer.MAX_VALUE later) but guarantee that multiple notes
             // at the same time are still in the proper order, using the noteOffCounter.
-            noteOff.add(new Note(out, note, (int)vel, id, false), Long.valueOf((time + seq.getTime()) * ((long)Integer.MAX_VALUE) + (noteOffCounter++)));
+            noteOff.add(new Note(out, note, (int)vel, id, false), Long.valueOf((((int)time) + seq.getTime()) * ((long)Integer.MAX_VALUE) + (noteOffCounter++)));
             }
         else
             {
@@ -377,7 +377,7 @@ public class ArpeggioClip extends Clip
             // We're merging the time with the noteOffCounter.  This allows us to still extract the
             // exact time (by dividing by Integer.MAX_VALUE later) but guarantee that multiple notes
             // at the same time are still in the proper order, using the noteOffCounter.
-            noteOff.add(new Note(out, note, (int)vel, id, true), Long.valueOf((time + seq.getTime()) * ((long)Integer.MAX_VALUE) + (noteOffCounter++)));
+            noteOff.add(new Note(out, note, (int)vel, id, true), Long.valueOf((((int)time) + seq.getTime()) * ((long)Integer.MAX_VALUE) + (noteOffCounter++)));
             return id; 
             }
         else

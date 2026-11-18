@@ -267,13 +267,13 @@ public class GeneratorClip extends Clip
             }
         }
         
-    public void scheduleNoteOff(int out, int note, double vel, int time, int id) 
+    public void scheduleNoteOff(int out, int note, double vel, double time, int id) 
         {
         Generator generator = (Generator)getMotif();
         int in = generator.getIn();
         if (out == in || in == Generator.ALL)
             {
-            noteQueue.add(new Note(note, (int)vel, id, false), Integer.valueOf(time));
+            noteQueue.add(new Note(note, (int)vel, id, false), Integer.valueOf((int)time));
             }
         
         int pass = generator.getPass();
@@ -283,7 +283,7 @@ public class GeneratorClip extends Clip
             }
         }        
 
-    public int scheduleNoteOn(int out, int note, double vel, int time) 
+    public int scheduleNoteOn(int out, int note, double vel, double time) 
         {
         Generator generator = (Generator)getMotif();
         int in = generator.getIn();
@@ -299,7 +299,7 @@ public class GeneratorClip extends Clip
 
         if (out == in || in == Generator.ALL)
             {
-            noteQueue.add(new Note(note, (int)vel, id, true), Integer.valueOf(time));
+            noteQueue.add(new Note(note, (int)vel, id, true), Integer.valueOf((int)time));
             }
         return id;
         }        

@@ -462,7 +462,7 @@ public class SeriesClip extends Clip
         
         Series.Data data = (Series.Data)(kids.get(playingIndex).getData());
         Node node = getNode(playingIndex);
-        boolean done = advance(node, getCorrectedValueDouble(data.getRate(), Series.Data.MAX_RATE));                                            // done == we have JUST finished playing notes
+        boolean done = advance(node, getCorrectedValueDouble(data.getRate(), MAX_RATE));                                            // done == we have JUST finished playing notes
         node.finishedPlaying = node.finishedPlaying || done;
                 
         if (node.finishedPlaying(getPosition())) // all done with this clip's iteration
@@ -472,7 +472,7 @@ public class SeriesClip extends Clip
         
             java.util.Random random = getRandom();
             if ((repeatUntilTrigger && checkAndResetTrigger(TRIGGER_PARAMETER)) ||
-                    (!repeatUntilTrigger && (playingRepeat > getCorrectedValueInt(data.getRepeatAtLeast(), Series.Data.MAX_REPEAT_VALUE)) && 
+                    (!repeatUntilTrigger && (playingRepeat > getCorrectedValueInt(data.getRepeatAtLeast(), MAX_REPEAT_VALUE)) && 
                     (random.nextDouble() >= getCorrectedValueDouble(data.getRepeatProbability()))))
                 {
                 // NO MORE ITERATIONS
@@ -579,11 +579,11 @@ public class SeriesClip extends Clip
                 {
                 out = data.getOut();
                 }
-            note += getCorrectedValueInt(data.getTranspose(), Series.Data.MAX_TRANSPOSE * 2) - Series.Data.MAX_TRANSPOSE;
+            note += getCorrectedValueInt(data.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
 //            note = data.adjustNote(note);
             if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
             if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
-            vel *= getCorrectedValueDouble(data.getGain(), Series.Data.MAX_GAIN);
+            vel *= getCorrectedValueDouble(data.getGain(), MAX_GAIN);
             if (vel > 127) vel = 127;                   // FIXME: should we check for vel = 0?
             }
         super.noteOn(out, note, vel, id);
@@ -599,7 +599,7 @@ public class SeriesClip extends Clip
                 {
                 out = data.getOut();
                 }
-            note += getCorrectedValueInt(data.getTranspose(), Series.Data.MAX_TRANSPOSE * 2) - Series.Data.MAX_TRANSPOSE;
+            note += getCorrectedValueInt(data.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
 //            note = data.adjustNote(note);
             if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
             if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
@@ -607,7 +607,7 @@ public class SeriesClip extends Clip
         super.noteOff(out, note, vel, id);
         }
         
-    public void scheduleNoteOff(int out, int note, double vel, int time, int id) 
+    public void scheduleNoteOff(int out, int note, double vel, double time, int id) 
         {
         if (playingIndex >= 0)
             {
@@ -617,16 +617,16 @@ public class SeriesClip extends Clip
                 {
                 out = data.getOut();
                 }
-            note += getCorrectedValueInt(data.getTranspose(), Series.Data.MAX_TRANSPOSE * 2) - Series.Data.MAX_TRANSPOSE;
+            note += getCorrectedValueInt(data.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
 //            note = data.adjustNote(note);
             if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
             if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
-            super.scheduleNoteOff(out, note, vel, (int)(time / getCorrectedValueDouble(data.getRate())), id);
+            super.scheduleNoteOff(out, note, vel, (time / getCorrectedValueDouble(data.getRate(), MAX_RATE)), id);
             }
-        else System.err.println("SeriesClip.scheduleNoteOff: playingIndex was " + playingIndex);
+        else System.err.println("SeriesscheduleNoteOff: playingIndex was " + playingIndex);
         }
         
-    public int scheduleNoteOn(int out, int note, double vel, int time) 
+    public int scheduleNoteOn(int out, int note, double vel, double time) 
         {
         if (playingIndex >= 0)
             {
@@ -636,15 +636,15 @@ public class SeriesClip extends Clip
                 {
                 out = data.getOut();
                 }
-            note += getCorrectedValueInt(data.getTranspose(), Series.Data.MAX_TRANSPOSE * 2) - Series.Data.MAX_TRANSPOSE;
+            note += getCorrectedValueInt(data.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
 //            note = data.adjustNote(note);
             if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
             if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
-            return super.scheduleNoteOn(out, note, vel, (int)(time / getCorrectedValueDouble(data.getRate())));
+            return super.scheduleNoteOn(out, note, vel, (time / getCorrectedValueDouble(data.getRate(), MAX_RATE)));
             }
         else 
             {
-            System.err.println("SeriesClip.scheduleNoteOn: playingIndex was " + playingIndex);
+            System.err.println("SeriesscheduleNoteOn: playingIndex was " + playingIndex);
             return noteID++;
             }
         }
@@ -654,7 +654,7 @@ public class SeriesClip extends Clip
         {
         // Set up Seq
         Seq seq = new Seq();            // starts timer running
-        seq.setupForMIDI(SeriesClip.class, args, 0, 2);   // sets up MIDI in and out
+        seq.setupForMIDI(Series.class, args, 0, 2);   // sets up MIDI in and out
         seq.setOut(0, new Out(seq, 0));         // Out 0 points to device 0 in the tuple.  This is too complex.
         seq.setOut(1, new Out(seq, 1));         // Out 0 points to device 0 in the tuple.  This is too complex.
         

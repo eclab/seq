@@ -42,7 +42,7 @@ public class FilterClip extends Clip
             else nodes.get(index + 1).noteOff(out, note, vel, id, index + 1);
             }
             
-        public void scheduleNoteOff(int out, int note, double vel, int time, int id, int index)
+        public void scheduleNoteOff(int out, int note, double vel, double time, int id, int index)
             {
             Filter filter = (Filter)getMotif();
             if (index == filter.NUM_TRANSFORMERS - 1) 
@@ -52,7 +52,7 @@ public class FilterClip extends Clip
             else nodes.get(index + 1).scheduleNoteOff(out, note, vel, time, id, index + 1);
             }
             
-        public void scheduleNoteOn(int out, int note, double vel, int time, int id, int index)
+        public void scheduleNoteOn(int out, int note, double vel, double time, int id, int index)
             {
             Filter filter = (Filter)getMotif();
             if (index == filter.NUM_TRANSFORMERS - 1) 
@@ -358,7 +358,7 @@ public class FilterClip extends Clip
                 }
             }
             
-        public void scheduleNoteOn(int out, int note, double vel, int time, int id, int index)
+        public void scheduleNoteOn(int out, int note, double vel, double time, int id, int index)
             {
             Filter filter = (Filter)getMotif();
             Filter.ChangeNote func = (Filter.ChangeNote)(filter.getFunction(index));
@@ -404,7 +404,7 @@ public class FilterClip extends Clip
             }
             
         
-        public void scheduleNoteOff(int out, int note, double vel, int time, int id, int index)
+        public void scheduleNoteOff(int out, int note, double vel, double time, int id, int index)
             {
             Filter filter = (Filter)getMotif();
             Filter.ChangeNote func = (Filter.ChangeNote)(filter.getFunction(index));
@@ -482,7 +482,7 @@ public class FilterClip extends Clip
                 }
             }
 
-        public void scheduleNoteOn(int out, int note, double vel, int time, int id, int index)
+        public void scheduleNoteOn(int out, int note, double vel, double time, int id, int index)
             {
             Filter filter = (Filter)getMotif();
             Filter.Drop func = (Filter.Drop)(filter.getFunction(index));
@@ -501,7 +501,7 @@ public class FilterClip extends Clip
                 }
             }
 
-        public void scheduleNoteOff(int out, int note, double vel, int time, int id, int index)
+        public void scheduleNoteOff(int out, int note, double vel, double time, int id, int index)
             {
             Filter filter = (Filter)getMotif();
             Filter.Drop func = (Filter.Drop)(filter.getFunction(index));
@@ -1161,7 +1161,7 @@ public class FilterClip extends Clip
                 }
             }
             
-        public void scheduleNoteOn(int out, int note, double vel, int time, int id, int index)    
+        public void scheduleNoteOn(int out, int note, double vel, double time, int id, int index)    
             {
             Filter filter = (Filter)getMotif();
             Filter.Scale func = (Filter.Scale)(filter.getFunction(index));
@@ -1171,7 +1171,7 @@ public class FilterClip extends Clip
             super.scheduleNoteOn(out, rounded, vel, time, id, index);
             }
             
-        public void scheduleNoteOff(int out, int note, double vel, int time, int id, int index)
+        public void scheduleNoteOff(int out, int note, double vel, double time, int id, int index)
             {
             Filter filter = (Filter)getMotif();
             Filter.Scale func = (Filter.Scale)(filter.getFunction(index));
@@ -1220,7 +1220,7 @@ public class FilterClip extends Clip
                 }
             }
 
-        void scheduleNoteOffChord(int id, double vel, int time, int index)
+        void scheduleNoteOffChord(int id, double vel, double time, int index)
             {
             int[] chord = (int[])(chords.remove(id));
             Integer note = map.remove(id);
@@ -1239,7 +1239,7 @@ public class FilterClip extends Clip
                 }
             }
 
-        void scheduleNoteOnChord(int id, int out, int note, double vel, int time, int[] chord, int index)
+        void scheduleNoteOnChord(int id, int out, int note, double vel, double time, int[] chord, int index)
             {
             int[] c = new int[chord.length];
             for(int i = 0; i < chord.length; i++)
@@ -1326,12 +1326,12 @@ public class FilterClip extends Clip
             noteOffChord(id, vel, index);
             }
             
-        public void scheduleNoteOff(int out, int note, double vel, int time, int id, int index)
+        public void scheduleNoteOff(int out, int note, double vel, double time, int id, int index)
             {
             scheduleNoteOffChord(id, vel, time, index);
             }
 
-        public void scheduleNoteOn(int out, int note, double vel, int time, int id, int index)
+        public void scheduleNoteOn(int out, int note, double vel, double time, int id, int index)
             {
             Filter filter = (Filter)getMotif();
             Filter.Chord func = (Filter.Chord)(filter.getFunction(index));
@@ -1361,7 +1361,7 @@ public class FilterClip extends Clip
             super.noteOff(out, note, vel, id);
         }
         
-    public void scheduleNoteOff(int out, int note, double vel, int time, int id)
+    public void scheduleNoteOff(int out, int note, double vel, double time, int id)
         {
         Filter filter = (Filter)getMotif();
         if (active() && (filter.getOutRestriction() == Filter.ALL || filter.getOutRestriction() == out))
@@ -1370,7 +1370,7 @@ public class FilterClip extends Clip
             super.scheduleNoteOff(out, note, vel, time, id);
         }
 
-    public void scheduleNoteOn(int out, int note, double vel, int time, int id)
+    public void scheduleNoteOn(int out, int note, double vel, double time, int id)
         {
         Filter filter = (Filter)getMotif();
         if (active() && (filter.getOutRestriction() == Filter.ALL || filter.getOutRestriction() == out))

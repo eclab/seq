@@ -576,7 +576,7 @@ public class ModulationClip extends Clip
         {
         loadParameterValues(clip, modulation.getChildren().get(0));
                 
-        double rate = modulation.getRate();   
+        double rate = getCorrectedValueDouble(modulation.getRate(), MAX_RATE);   
         if (rate == 1.0) return clip.advance();
         else
             {
@@ -610,7 +610,7 @@ public class ModulationClip extends Clip
             if (val)            // all done.  Should we loop?
                 {
                 numTimes++;
-                if (numTimes > getCorrectedValueInt(modulation.getRepeats(), Modulation.MAX_REPEAT_VALUE))         // for example, if repeats is 4, then numTimes must have reached 5 to be done
+                if (numTimes > getCorrectedValueInt(modulation.getRepeats(), MAX_REPEAT_VALUE))         // for example, if repeats is 4, then numTimes must have reached 5 to be done
                     {
                     return val;
                     }
@@ -637,10 +637,10 @@ public class ModulationClip extends Clip
             {
             out = modulation.getOut();
             }
-        note += getCorrectedValueInt(modulation.getTranspose(), Modulation.MAX_TRANSPOSE * 2) - Modulation.MAX_TRANSPOSE;
+        note += getCorrectedValueInt(modulation.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
         if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
         if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
-        vel *= getCorrectedValueDouble(modulation.getGain(), Modulation.MAX_GAIN);
+        vel *= getCorrectedValueDouble(modulation.getGain(), MAX_GAIN);
         if (vel > 127) vel = 127;                   // FIXME: should we check for vel = 0?
         super.noteOn(out, note, vel, id);
         }
@@ -653,13 +653,13 @@ public class ModulationClip extends Clip
             {
             out = modulation.getOut();
             }
-        note += getCorrectedValueInt(modulation.getTranspose(), Modulation.MAX_TRANSPOSE * 2) - Modulation.MAX_TRANSPOSE;
+        note += getCorrectedValueInt(modulation.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
         if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
         if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
         super.noteOff(out, note, vel, id);
         }
         
-    public void scheduleNoteOff(int out, int note, double vel, int time, int id) 
+    public void scheduleNoteOff(int out, int note, double vel, double time, int id) 
         {
         Modulation modulation = (Modulation)getMotif();
 
@@ -667,13 +667,13 @@ public class ModulationClip extends Clip
             {
             out = modulation.getOut();
             }
-        note += getCorrectedValueInt(modulation.getTranspose(), Modulation.MAX_TRANSPOSE * 2) - Modulation.MAX_TRANSPOSE;
+        note += getCorrectedValueInt(modulation.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
         if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
         if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
-        super.scheduleNoteOff(out, note, vel, (int)(time / getCorrectedValueDouble(modulation.getRate())), id);
+        super.scheduleNoteOff(out, note, vel, (time / getCorrectedValueDouble(modulation.getRate(), MAX_RATE)), id);
         }
         
-    public int scheduleNoteOn(int out, int note, double vel, int time) 
+    public int scheduleNoteOn(int out, int note, double vel, double time) 
         {
         Modulation modulation = (Modulation)getMotif();
 
@@ -681,10 +681,10 @@ public class ModulationClip extends Clip
             {
             out = modulation.getOut();
             }
-        note += getCorrectedValueInt(modulation.getTranspose(), Modulation.MAX_TRANSPOSE * 2) - Modulation.MAX_TRANSPOSE;
+        note += getCorrectedValueInt(modulation.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
         if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
         if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
-        return super.scheduleNoteOn(out, note, vel, (int)(time / getCorrectedValueDouble(modulation.getRate())));
+        return super.scheduleNoteOn(out, note, vel, (time / getCorrectedValueDouble(modulation.getRate(), MAX_RATE)));
         }
         
 

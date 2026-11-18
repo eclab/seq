@@ -348,7 +348,7 @@ public class AutomatonClip extends Clip
                     shouldResetTriggers = true;             // we have multiple threads so we can't check and reset now, just check, then reset everyone later after process()
                     return !isTriggered(TRIGGER_PARAMETER);
                     }
-                else if (repeatCount >= getCorrectedValueInt(mnode.getRepeats(), Automaton.Iterate.MAX_REPEATS))
+                else if (repeatCount >= getCorrectedValueInt(mnode.getRepeats(), Automaton.Iterate.MAX_ITERATIONS))
                     {
                     java.util.Random random = getRandom();
                     double prob = getCorrectedValueDouble(mnode.getRepeatProbability(), 1.0);
@@ -450,7 +450,7 @@ public class AutomatonClip extends Clip
                     }
                     
                 currentNode = motifnode;                 
-                if (advance(motifnode, child, getCorrectedValueDouble(motifnode.getRate(), Automaton.MotifNode.MAX_RATE)))    // all done
+                if (advance(motifnode, child, getCorrectedValueDouble(motifnode.getRate(), MAX_RATE)))    // all done
                     {
                     currentNode = null;
                     // FIXME: is the +1 right?  I think it is?
@@ -854,11 +854,11 @@ public class AutomatonClip extends Clip
                 {
                 out = currentNode.getOutMIDI();
                 }
-            note += getCorrectedValueInt(currentNode.getTranspose(), Automaton.MotifNode.MAX_TRANSPOSE * 2) - Automaton.MotifNode.MAX_TRANSPOSE;
+            note += getCorrectedValueInt(currentNode.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
             //note = currentNode.adjustNote(note);
             if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
             if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
-            vel *= getCorrectedValueDouble(currentNode.getGain(), Automaton.MotifNode.MAX_GAIN);
+            vel *= getCorrectedValueDouble(currentNode.getGain(), MAX_GAIN);
             if (vel > 127) vel = 127;                   // FIXME: should we check for vel = 0?
             }
         super.noteOn(out, note, vel, id);
@@ -872,7 +872,7 @@ public class AutomatonClip extends Clip
                 {
                 out = currentNode.getOutMIDI();
                 }
-            note += getCorrectedValueInt(currentNode.getTranspose(), Automaton.MotifNode.MAX_TRANSPOSE * 2) - Automaton.MotifNode.MAX_TRANSPOSE;
+            note += getCorrectedValueInt(currentNode.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
             //note = currentNode.adjustNote(note);
             if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
             if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
@@ -880,7 +880,7 @@ public class AutomatonClip extends Clip
         super.noteOff(out, note, vel, id);
         }
         
-    public void scheduleNoteOff(int out, int note, double vel, int time, int id) 
+    public void scheduleNoteOff(int out, int note, double vel, double time, int id) 
         {
         if (currentNode != null)
             {
@@ -888,16 +888,16 @@ public class AutomatonClip extends Clip
                 {
                 out = currentNode.getOutMIDI();
                 }
-            note += getCorrectedValueInt(currentNode.getTranspose(), Automaton.MotifNode.MAX_TRANSPOSE * 2) - Automaton.MotifNode.MAX_TRANSPOSE;
+            note += getCorrectedValueInt(currentNode.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
             //note = currentNode.adjustNote(note);
             if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
             if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
-            super.scheduleNoteOff(out, note, vel, (int)(time / getCorrectedValueDouble(currentNode.getRate())), id);
+            super.scheduleNoteOff(out, note, vel, (time / getCorrectedValueDouble(currentNode.getRate(), MAX_RATE)), id);
             }
         else System.err.println("SeriesClip.scheduleNoteOff: currentNode is null");
         }
         
-    public int scheduleNoteOn(int out, int note, double vel, int time) 
+    public int scheduleNoteOn(int out, int note, double vel, double time) 
         {
         if (currentNode != null)
             {
@@ -905,11 +905,11 @@ public class AutomatonClip extends Clip
                 {
                 out = currentNode.getOutMIDI();
                 }
-            note += getCorrectedValueInt(currentNode.getTranspose(), Automaton.MotifNode.MAX_TRANSPOSE * 2) - Automaton.MotifNode.MAX_TRANSPOSE;
+            note += getCorrectedValueInt(currentNode.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
             //note = currentNode.adjustNote(note);
             if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
             if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
-            return super.scheduleNoteOn(out, note, vel, (int)(time / getCorrectedValueDouble(currentNode.getRate())));
+            return super.scheduleNoteOn(out, note, vel, (time / getCorrectedValueDouble(currentNode.getRate(), MAX_RATE)));
             }
         else 
             {

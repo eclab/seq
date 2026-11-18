@@ -689,7 +689,7 @@ public class SelectClip extends Clip
             boolean removeContains = remove.contains(node);         // Ugh O(n) FIXME
             Select.Data data = (Select.Data)(node.getChild(this).getData());
                         
-            if (advance(node, getCorrectedValueDouble(data.getRate(), Select.Data.MAX_RATE)))
+            if (advance(node, getCorrectedValueDouble(data.getRate(), MAX_RATE)))
                 {
                 // Repeating nodes play forever unless they have
                 // been either (1) manually removed or (2) someone else has been scheduled to take their place
@@ -882,7 +882,7 @@ public class SelectClip extends Clip
             boolean removeContains = remove.contains(node);         // Ugh O(n) FIXME
             Select.Data data = (Select.Data)(getChild(node.index).getData(this));
         
-            if (advance(node, getCorrectedValueDouble(data.getRate(), Select.Data.MAX_RATE)))                   // is the node finished?
+            if (advance(node, getCorrectedValueDouble(data.getRate(), MAX_RATE)))                   // is the node finished?
                 {
                 terminateNode(node, select);            // terminate and release/cut it
                 
@@ -969,10 +969,10 @@ public class SelectClip extends Clip
                 {
                 out = data.getOut();
                 }
-            note += getCorrectedValueInt(data.getTranspose() , Select.Data.MAX_TRANSPOSE * 2) - Select.Data.MAX_TRANSPOSE;
+            note += getCorrectedValueInt(data.getTranspose() , MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
             if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
             if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
-            vel *= getCorrectedValueDouble(data.getGain(), Select.Data.MAX_GAIN);
+            vel *= getCorrectedValueDouble(data.getGain(), MAX_GAIN);
             if (vel > 127) vel = 127;                   // FIXME: should we check for vel = 0?
             }
         super.noteOn(out, note, vel, id);
@@ -987,14 +987,14 @@ public class SelectClip extends Clip
                 {
                 out = data.getOut();
                 }
-            note += getCorrectedValueInt(data.getTranspose(), Select.Data.MAX_TRANSPOSE * 2) - Select.Data.MAX_TRANSPOSE;
+            note += getCorrectedValueInt(data.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
             if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
             if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
             }
         super.noteOff(out, note, vel, id);
         }
         
-    public void scheduleNoteOff(int out, int note, double vel, int time, int id) 
+    public void scheduleNoteOff(int out, int note, double vel, double time, int id) 
         {
         if (current >= 0)
             {
@@ -1003,15 +1003,15 @@ public class SelectClip extends Clip
                 {
                 out = data.getOut();
                 }
-            note += getCorrectedValueInt(data.getTranspose(), Select.Data.MAX_TRANSPOSE * 2) - Select.Data.MAX_TRANSPOSE;
+            note += getCorrectedValueInt(data.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
             if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
             if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
-            super.scheduleNoteOff(out, note, vel, (int)(time / getCorrectedValueDouble(data.getRate())), id);
+            super.scheduleNoteOff(out, note, vel, (time / getCorrectedValueDouble(data.getRate(), MAX_RATE)), id);
             }
         else System.err.println("SelectClip.scheduleNoteOff: current was " + current);
         }
         
-    public int scheduleNoteOn(int out, int note, double vel, int time) 
+    public int scheduleNoteOn(int out, int note, double vel, double time) 
         {
         if (current >= 0)
             {
@@ -1020,10 +1020,10 @@ public class SelectClip extends Clip
                 {
                 out = data.getOut();
                 }
-            note += getCorrectedValueInt(data.getTranspose(), Select.Data.MAX_TRANSPOSE * 2) - Select.Data.MAX_TRANSPOSE;
+            note += getCorrectedValueInt(data.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
             if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
             if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
-            return super.scheduleNoteOn(out, note, vel, (int)(time / getCorrectedValueDouble(data.getRate())));
+            return super.scheduleNoteOn(out, note, vel, (time / getCorrectedValueDouble(data.getRate(), MAX_RATE)));
             }
         else 
             {

@@ -353,7 +353,7 @@ public class ParallelClip extends Clip
                 // We only terminate/release if we haven't done so
                 if (!node.finallyFinishedPlaying || node.repeating)
                     {
-                    boolean done = advance(node, getCorrectedValueDouble(data.getRate(), Parallel.Data.MAX_RATE));                                          // done == we have JUST finished playing notes
+                    boolean done = advance(node, getCorrectedValueDouble(data.getRate(), MAX_RATE));                                          // done == we have JUST finished playing notes
                     node.finishedPlaying = node.finishedPlaying || done;
 
                     if (done)                                               
@@ -448,10 +448,10 @@ public class ParallelClip extends Clip
                 {
                 out = data.getOut();
                 }
-            note += getCorrectedValueInt(data.getTranspose() , Parallel.Data.MAX_TRANSPOSE * 2) - Parallel.Data.MAX_TRANSPOSE;
+            note += getCorrectedValueInt(data.getTranspose() , MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
             if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
             if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
-            vel *= getCorrectedValueDouble(data.getGain(), Parallel.Data.MAX_GAIN);
+            vel *= getCorrectedValueDouble(data.getGain(), MAX_GAIN);
             // if (vel > 127) vel = 127;                   // FIXME: should we check for vel = 0?
             }
 
@@ -489,14 +489,14 @@ public class ParallelClip extends Clip
                 {
                 out = data.getOut();
                 }
-            note += getCorrectedValueInt(data.getTranspose(), Parallel.Data.MAX_TRANSPOSE * 2) - Parallel.Data.MAX_TRANSPOSE;
+            note += getCorrectedValueInt(data.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
             if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
             if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
             }
         super.noteOff(out, note, vel, id);
         }
         
-    public void scheduleNoteOff(int out, int note, double vel, int time, int id) 
+    public void scheduleNoteOff(int out, int note, double vel, double time, int id) 
         {
         if (overriding && !currentDataIsOverriding())                   // If we're already overriding and we're not an override node, MUTE
             {
@@ -514,14 +514,14 @@ public class ParallelClip extends Clip
                 {
                 out = data.getOut();
                 }
-            note += getCorrectedValueInt(data.getTranspose(), Parallel.Data.MAX_TRANSPOSE * 2) - Parallel.Data.MAX_TRANSPOSE;
+            note += getCorrectedValueInt(data.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
             if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
             if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
-            super.scheduleNoteOff(out, note, vel, (int)(time / getCorrectedValueDouble(data.getRate())), id);
+            super.scheduleNoteOff(out, note, vel, (time / getCorrectedValueDouble(data.getRate(), MAX_RATE)), id);
             }
         }
 
-    public int scheduleNoteOn(int out, int note, double vel, int time) 
+    public int scheduleNoteOn(int out, int note, double vel, double time) 
         {
         if (overriding && !currentDataIsOverriding())                   // If we're already overriding and we're not an override node, MUTE
             {
@@ -539,10 +539,10 @@ public class ParallelClip extends Clip
                 {
                 out = data.getOut();
                 }
-            note += getCorrectedValueInt(data.getTranspose(), Parallel.Data.MAX_TRANSPOSE * 2) - Parallel.Data.MAX_TRANSPOSE;
+            note += getCorrectedValueInt(data.getTranspose(), MAX_TRANSPOSE * 2) - MAX_TRANSPOSE;
             if (note > 127) note = 127;                 // FIXME: should we instead just not play the note?
             if (note < 0) note = 0;                             // FIXME: should we instead just not play the note?
-            return super.scheduleNoteOn(out, note, vel, (int)(time / getCorrectedValueDouble(data.getRate())));
+            return super.scheduleNoteOn(out, note, vel, (time / getCorrectedValueDouble(data.getRate(), MAX_RATE)));
             }
         else
             {
