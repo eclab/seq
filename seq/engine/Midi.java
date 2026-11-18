@@ -601,7 +601,7 @@ public class Midi
             JSONObject jsonobj = outDevs.getJSONObject(i);
             
             Object dev = findDevice(jsonobj.optString("dev", NONE), outDevices);
-            int channel = jsonobj.optInt("ch", 0);
+            int channel = jsonobj.optInt("ch", 1);
             String name = jsonobj.optString("name", "");
             boolean clock = jsonobj.optBoolean("clock", true);
             if (channel > 0 && dev != null && (dev instanceof MidiDeviceWrapper))
@@ -613,7 +613,7 @@ public class Midi
                 }
             else
                 {
-                tuple.outChannel[i] = channel;
+                tuple.outChannel[i] = channel > 0 ? channel : 1;
                 tuple.outWrap[i] = null;
                 tuple.outName[i] = name;
                 tuple.outClock[i] = clock;
@@ -793,7 +793,8 @@ public class Midi
                 if (old != null && old.outWrap != null && outDevices.indexOf(old.outWrap[i]) != -1)
                     outCombo[i].setSelectedIndex(outDevices.indexOf(old.outWrap[i]));
                 else if (findDevice(Prefs.getLastTupleOut(i), outDevices) != null)
-                    outCombo[i].setSelectedItem(findDevice(Prefs.getLastTupleOut(i), outDevices));
+                	outCombo[i].setSelectedIndex(0);	// Unused
+//                    outCombo[i].setSelectedItem(findDevice(Prefs.getLastTupleOut(i), outDevices));
                 
                 outCombo[i].addActionListener(new ActionListener() 
                     {
@@ -814,7 +815,8 @@ public class Midi
                 if (old != null && old.inWrap != null && inDevices.indexOf(old.inWrap[i]) != -1)
                     inCombo[i].setSelectedIndex(inDevices.indexOf(old.inWrap[i]));
                 else if (findDevice(Prefs.getLastTupleIn(i), inDevices) != null)
-                    inCombo[i].setSelectedItem(findDevice(Prefs.getLastTupleIn(i), inDevices));
+                    inCombo[i].setSelectedIndex(0);
+//				inCombo[i].setSelectedItem(findDevice(Prefs.getLastTupleIn(i), inDevices));
 
                 inCombo[i].addActionListener(new ActionListener() 
                     {
@@ -833,8 +835,8 @@ public class Midi
                 outChannelsCombo[i].setMaximumRowCount(16);
                 if (old != null)
                     outChannelsCombo[i].setSelectedIndex(old.outChannel[i] - 1);
-                else if (Prefs.getLastTupleOutChannel(i) > 0)
-                    outChannelsCombo[i].setSelectedIndex(Prefs.getLastTupleOutChannel(i) - 1);
+//                else if (Prefs.getLastTupleOutChannel(i) > 0)
+//                    outChannelsCombo[i].setSelectedIndex(Prefs.getLastTupleOutChannel(i) - 1);
                 else 
                     outChannelsCombo[i].setSelectedIndex(0);
 
@@ -855,8 +857,8 @@ public class Midi
                 inChannelsCombo[i].setMaximumRowCount(17);
                 if (old != null)
                     inChannelsCombo[i].setSelectedIndex(old.inChannel[i]);
-                else if (Prefs.getLastTupleInChannel(i) > 0)
-                    inChannelsCombo[i].setSelectedIndex(Prefs.getLastTupleInChannel(i));
+//                else if (Prefs.getLastTupleInChannel(i) > 0)
+//                    inChannelsCombo[i].setSelectedIndex(Prefs.getLastTupleInChannel(i));
                 else 
                     inChannelsCombo[i].setSelectedIndex(0);
 
@@ -909,7 +911,9 @@ public class Midi
 
             if (old != null)
                 inClockRadio[old.inClock].setSelected(true);
-            else inClockRadio[Prefs.getLastTupleInClock()].setSelected(true);
+            else 
+            	inClockRadio[0].setSelected(true);
+//            else inClockRadio[Prefs.getLastTupleInClock()].setSelected(true);
                 
             StringField[] outNicknames = new StringField[numOutDevices];
             for(int i = 0; i < outNicknames.length; i++)
@@ -924,8 +928,13 @@ public class Midi
                 if (nick == null || nick.trim().length() == 0)
                     {
                     String str = outNick[i];
-                    if (str == null || str.trim().length() == 0) str = Prefs.getLastTupleOutName(i);
-                    if (str != null && str.trim().length() > 0)
+                    if (str == null || str.trim().length() == 0) 
+                    	{
+//                    	str = Prefs.getLastTupleOutName(i);
+                        outNicknames[i].setValue("");
+                    	}
+                    //if (str != null && str.trim().length() > 0)
+                    else
                         {
                         outNicknames[i].setValue(str.trim());
                         }
@@ -949,8 +958,13 @@ public class Midi
                 if (nick == null || nick.trim().length() == 0)
                     {
                     String str = inNick[i];
-                    if (str == null || str.trim().length() == 0) str = Prefs.getLastTupleInName(i);
-                    if (str != null && str.trim().length() > 0)
+                    if (str == null || str.trim().length() == 0) 
+                    	{
+                    	//str = Prefs.getLastTupleInName(i);
+                        inNicknames[i].setValue("");
+                    	}
+                    //if (str != null && str.trim().length() > 0)
+                    else
                         {
                         inNicknames[i].setValue(str.trim());
                         }
@@ -997,14 +1011,21 @@ public class Midi
                 components[i + numOutDevices + 1] = box;
                 }
             
-            int result = Dialogs.showMultiOption(parent, names, components, new String[] {  "Set", "Reload", "Cancel" }, 0, "MIDI Devices", message);
+            int result = Dialogs.showMultiOption(parent, names, components, new String[] {  "Set", "Reload", "From Prefs", "Cancel" }, 0, "MIDI Devices", message);
                                         
-            if (result == 1)                        // "Reload"
+            if (result == 2)						// "From Prefs"
+            	{
+    			Tuple tup = loadTupleFromPreferences(seq, inReceiver);
+    			tup = getNewTuple(tup, parent, seq, message, inReceiver, outNick, inNick, outClock, inClock);
+                Dialogs.enableMenuBar();
+                return tup;
+            	}     
+            else if (result == 1)                        // "Reload"
                 {
                 Tuple tup = getNewTuple(old, parent, seq, message, inReceiver, outNick, inNick, outClock, inClock);
                 Dialogs.enableMenuBar();
                 return tup;
-                }         
+                }    
             else if (result == 0)           // "Set"
                 {
                 // we ALWAYS change because devices can be plugged in and we want to set to them

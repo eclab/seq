@@ -61,18 +61,17 @@ public class Out
     
     public String toString()
         {
-        //MidiEmitter emitter = seq.emitter;
-        //if (emitter != null) return emitter.toString();
         Midi.Tuple tuple = seq.tuple;
         if (tuple == null) return "Tuple not set up?";
-        Midi.MidiDeviceWrapper wrapper = getWrapper();
-        if (wrapper == null) return Midi.NONE;
         if (getName() != null && getName().trim().length() > 0)
             {
-            return (getName().trim());  // "Ch " + tuple.outChannel[index] + " " + getName().trim());
+            return (getName().trim()); 
             }
+
+        Midi.MidiDeviceWrapper wrapper = getWrapper();
+        if (wrapper == null) return Midi.NONE;
+
         return ("Ch " + tuple.outChannel[index] + " " + wrapper.toString());
-        //return ("<html><font size='-2'>Channel " + tuple.outChannel[index] + "<br>" + wrapper.toString() + "</font></html>");
         }
     
     ///// GETTERS AND SETTERS

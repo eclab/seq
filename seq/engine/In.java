@@ -40,7 +40,6 @@ public class In implements Receiver
         this.index = index;
         wrapper = seq.tuple.inWrap[index];
         channel = seq.tuple.inChannel[index];
-        // if (wrapper != null) wrapper.addToTransmitter(this);
         }
 
     public Midi.MidiDeviceWrapper getWrapper() { return wrapper; }
@@ -50,7 +49,6 @@ public class In implements Receiver
         { 
         if (this.wrapper != null) this.wrapper.removeFromTransmitter(this); 
         this.wrapper = wrapper; 
-        //if (wrapper != null) wrapper.addToTransmitter(this); 
         }
         
     /** Returns the channel */
@@ -93,24 +91,17 @@ public class In implements Receiver
                 latestMessages = EMPTY;
                 }
             latestMessages = ((MidiMessage[])(messages.toArray(EMPTY)));
-/*
-  if (latestMessages.length > 0) 
-  {
-  seq.getOut(0).sendMIDI(latestMessages[0]);
-  }
-*/
             messages.clear();
             }
         }
     
     public String toString()
         {
-        if (wrapper == null) return Midi.NONE;
         if (getName() != null && getName().trim().length() > 0)
             {
-            return (getName().trim());  // channel == 0 ? "O" : ("Ch " + channel)) + " " + getName().trim();
+            return (getName().trim());
             }
+        if (wrapper == null) return Midi.NONE;
         return (channel == 0 ? "O" : ("Ch " + channel)) + " " + wrapper.toString();
-        //return ("<html><font size='-2'>" + (channel == 0 ? "O" : ("Channel " + channel)) + "<br>" + wrapper.toString() + "</font></html>");
         }
     }
