@@ -511,7 +511,6 @@ public class Seq
                 if (!Thread.currentThread().getName().equals("Seq Sequencer Thread"))
                     {
                     Thread.currentThread().setName("Seq Sequencer Thread");
-                    //System.err.println("Setting Name");
                     }
                 
                 //testJitter();
@@ -694,16 +693,12 @@ public class Seq
     // OUT
     public Out getOut(int out) { return outs[out]; }
     public Out[] getOuts() { return outs; }
-    //public String[] getOutNames() { return outNames; }
     public void setOut(int out, Out val) { outs[out] = val; }
-    //public String getOutName(int out) { return outNames[out]; }
-    //public void setOutName(int out, String name) { outNames[out] = name; }
     public int getNumOuts() { return outs.length; }
 
     // IN
     public In getIn(int in) { return ins[in]; }
     public In[] getIns() { return ins; }
-    // public String[] getInNames() { return inNames; }
     public void setIn(int in, In val) { ins[in] = val; }
     public int getNumIns() { return ins.length; }
 
@@ -1691,11 +1686,11 @@ public class Seq
         gains, and then returned to reasonable values.  Ultimately it will be floored 
         to an int. NOTE: this is rarely called, at present only by Filter's Delay function 
         to delay notes even beyond the end of the clip. */
-    public void scheduleNoteOn(int out, int note, double velocity, int time)
+    public void scheduleNoteOn(int out, int note, double velocity, double time)
         {
         // Our key is the time, shifted by 31, plus our counter, so notes are in the queue
         // in order by time, then in order by how they arrived.
-        noteQueue.add(new NoteOn(out, note, velocity), Long.valueOf((time + getTime()) * ((long)Integer.MAX_VALUE) + (noteQueueCounter++)));
+        noteQueue.add(new NoteOn(out, note, velocity), Long.valueOf((((int)time) + getTime()) * ((long)Integer.MAX_VALUE) + (noteQueueCounter++)));
         }
         
     /** Schedules a note off, with the given note pitch value and velocity, to be sent to the given Out at TIME ticks in the future.
@@ -1703,11 +1698,11 @@ public class Seq
         this is because it can go above 127 or between 0.0 and 1.0 if multiplied by various 
         gains, and then returned to reasonable values.  Ultimately it will be floored 
         to an int. */
-    public void scheduleNoteOff(int out, int note, double velocity, int time)
+    public void scheduleNoteOff(int out, int note, double velocity, double time)
         {
         // Our key is the time, shifted by 31, plus our counter, so notes are in the queue
         // in order by time, then in order by how they arrived.
-        noteQueue.add(new NoteOff(out, note, velocity), Long.valueOf((time + getTime()) * (long)(Integer.MAX_VALUE) + (noteQueueCounter++)));
+        noteQueue.add(new NoteOff(out, note, velocity), Long.valueOf((((int)time) + getTime()) * (long)(Integer.MAX_VALUE) + (noteQueueCounter++)));
         }
         
     void processNoteOffs(boolean all, boolean noteOffOnly)
