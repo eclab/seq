@@ -88,6 +88,7 @@ public class Generator extends Motif
         {
         obj.optInt("out", 0);
         obj.optInt("in", ALL);
+        obj.optInt("end", Seq.MIN_MAX_TIME);
         obj.optInt("pass", PASS_NONE);
 
         JSONObject alg = obj.optJSONObject("alg");
@@ -99,6 +100,7 @@ public class Generator extends Motif
         {
         obj.put("out", out);
         obj.put("in", in);
+        obj.put("end", end);
         obj.put("pass", pass);
 
         if (algorithm != null) 
