@@ -1,0 +1,47 @@
+Jomox Alpha Base
+36	+0 Kick Drum
+37	+1 Kick Drum
+38	+2 Kick Drum
+39	+3 Kick Drum
+40	+0 MBrand
+41	+1 MBrand
+42	+2 Brand
+43	+3 MBrand
+44	+0 Closed Hat
+45	+1 Closed Hat
+46	+2 Closed Hat
+47	+3 Closed Hat
+48	+0 Open Hat
+49	+1 Open Hat
+50	+2 Open Hat
+51	+3 Open Hat
+52	+0 Clap
+53	+1 Clap
+54	+2 Clap
+55	+3 Clap
+56	+0 Rimshot
+57	+1 Rimshot
+58	+2 Rimshot
+59	+3 Rimshot
+60	+0 Crash
+61	+1 Crash
+62	+2 Crash
+63	+3 Crash
+64	+0 Ride
+65	+1 Ride
+66	+2 Ride
+67	+3 Ride
+68	+0 X1
+69	+1 X1
+70	+2 X1
+71	+3 X1
+72	+0 X2
+73	+1 X2
+74	+2 X2
+75	+3 X2
+76	A FM Synth
+77	B FM Synth
+78	C FM Synth
+79	D FM Synth
+
+# This data is from https://midi.guide/d/jomox/alpha-base/

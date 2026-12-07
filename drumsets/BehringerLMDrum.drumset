@@ -1,0 +1,19 @@
+Behringer LM Drum
+36	Bass Drum
+37	Sidestick
+39	Claps
+40	Snare Drum
+42	Closed Hi-Hat
+45	Low Tom
+46	Open Hi-Hat
+47	Mid Tom
+49	Crash Cymbal
+50	High Tom
+51	Ride Cymbal
+54	Tambourine
+56	Cowbell
+63	High Conga
+64	Low Conga
+69	Cabasa
+
+# This Data is from https://midi.guide

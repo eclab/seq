@@ -1,14 +1,15 @@
 Korg Drumlogue
 36	Bass Drum
-37	Rimshot
+37	Rim Shot
 39	Clap
 40	Snare Drum
-42	Closed Hi Hat
+42	Closed Hi-Hat
 45	Low Tom
-46	Open High Hat
+46	Open Hi Hat
 50	High Tom
 52	Sample 1
 53	Sample 2
 55	Multi
 
-# This data is from https://midi.guide/d/alesis/sr-16/#drum-map
+# Note: This is Single Mode only
+# This data is from https://midi.guide/d/korg/drumlogue/
