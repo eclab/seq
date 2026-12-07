@@ -1,0 +1,24 @@
+Arturia Drum Brute Impact
+36	Kick
+48	Colored Kick
+37	Snare1
+49	Colored Snare1
+38	Snare2
+50	Colored Snare2
+39	Tom H
+51	Colored Tom H
+40	Tom L
+52	Colored Tom L
+41	Cymbal
+53	Colored Cymbal
+42	Cowbell
+43	Cl Hat
+55	Colored Cl Hat
+44	Op Hat
+56	Colored Op Hat
+45	FM
+57	Colored FM
+
+# This data is from the Arturia Drum Brute Impact 
+# User's Manual, page 70. This is only the DEFAULT
+# settings, and the user can change them on the unit.

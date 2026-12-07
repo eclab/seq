@@ -1,0 +1,33 @@
+Roland TR-626
+35	Bass Drum 1
+36	Bass Drum 2
+37	Rimshot
+38	Snare Drum 1
+39	Handclap
+40	Snare Drum 2
+41	Low Tom 1
+42	Closed Hi-Hat
+43	Low Tom 2
+45	Mid Tom 1
+46	Open Hi-Hat
+47	Mid Tom 2
+48	High Tom 1
+49	Crash Cymbal
+50	High Tom 2
+51	Ride Cymbal
+52	China Cymbal
+53	Cup
+54	Tambourine
+56	Cowbell
+58	Snare Drum 3
+62	Muted High Conga
+63	Open High Conga
+64	Low Conga
+65	High Timbale
+66	Low Timbale
+67	High Agogo
+68	Low Agogo
+69	Shaker
+75	Claves
+
+# This data is from https://notebook.zoeblade.com/Roland_TR_MIDI_map.html

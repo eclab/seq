@@ -1,0 +1,22 @@
+Arturia Drum Brute
+36	Kick1
+37	Kick2
+38	Snare
+39	Clap
+40	Rim
+41	Claves
+42	Cl Hat
+43	Op Hat
+44	Conga H
+45	Tom H
+46	Conga L
+47	Tom L
+48	Cymbal
+49	Rev Cymb
+50	Maracas
+51	Tamb
+52	Zap
+
+# This data is from the Arturia Drum Brute User's Manual, 
+# page 70. This is only the DEFAULT settings, and the 
+# user can change them on the unit.

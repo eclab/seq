@@ -1,0 +1,19 @@
+Roland TR-505
+35	Bass Drum
+37	Rimshot
+38	Snare Drum
+39	Handclap
+41	Low Tom
+42	Closed Hi-Hat
+45	Mid Tom
+46	Open Hi-Hat
+48	High Tom
+49	Crash Cymbal
+51	Ride Cymbal
+62	High Conga
+63	Low Conga
+65	Timbale
+67	High Cowbell
+68	Low Cowbell
+
+# This data is from https://notebook.zoeblade.com/Roland_TR_MIDI_map.html
