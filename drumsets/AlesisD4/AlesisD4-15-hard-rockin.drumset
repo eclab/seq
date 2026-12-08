@@ -1,0 +1,66 @@
+Alesis D4 Drumset 15 - Hard & Rockin'
+Default Root Note: 036 (C1) | MIDI Range: 036 (C1) to 096 (C6)
+
+MIDI | Note | Bank/Sound: Voice Name | Tune
+-----+------+------------------------+------
+036  | C1   | Kik/27: Stab HL        | +0.00
+037  | C#1  | Snr/93: Gated          | +0.00
+038  | D1   | Snr/57: WetAgrsv       | +0.00
+039  | D#1  | Snr/94: Rimshot        | +0.00
+040  | E1   | Snr/79: Electric       | -2.00
+041  | F1   | Tom/14: LoStudio       | -4.00
+042  | F#1  | Cym/13: Sputt..        | +0.00
+043  | G1   | Tom/64: Ol'Hex 3       | +0.00
+044  | G#1  | Cym/28: HardFoot       | +0.00
+045  | A1   | Tom/13: MdStudio       | +0.00
+046  | A#1  | Cym/19: RockHalf       | +0.00
+047  | B1   | Tom/63: Ol'Hex 2       | +0.00
+048  | C2   | Tom/12: HiStudio       | +2.00
+049  | C#2  | Cym/41: Hi Crash       | -4.00
+050  | D2   | Tom/62: Ol'Hex 1       | +0.00
+051  | D#2  | Cym/34: FlatRide       | +0.00
+052  | E2   | Cym/46: 20"China       | +2.00
+053  | F2   | Cym/38: BellRide       | +0.00
+054  | F#2  | Prc/56: DarkTamb       | +0.00
+055  | G2   | Cym/48: Tiny           | -1.00
+056  | G#2  | Prc/30: Holstein       | +1.00
+057  | A2   | Cym/47: 18"Crash       | -4.00
+058  | A#2  | Prc/21: Hi Vibra       | -4.00
+059  | B2   | Cym/33: TheSwing       | +2.00
+060  | C3   | Prc/37: Lo Muted       | -2.00
+061  | C#3  | Prc/24: LowBongo       | -2.00
+062  | D3   | Prc/16: CngaSlap       | +0.00
+063  | D#3  | Prc/14: Hi Open        | +0.00
+064  | E3   | Prc/13: LowConga       | +0.00
+065  | F3   | Prc/10: Md W/Vrb       | +0.00
+066  | F#3  | Prc/11: Lo W/Vrb       | +0.00
+067  | G3   | Prc/36: Md Muted       | +0.00
+068  | G#3  | Prc/37: Lo Muted       | +2.00
+069  | A3   | Prc/52: FstCabas       | +0.00
+070  | A#3  | Prc/71: LoMracas       | +0.00
+071  | B3   | Efx/18: AirWrnch       | +0.00
+072  | C4   | Efx/20: PwrWrnch       | +0.00
+073  | C#4  | Prc/04: Released       | -1.00
+074  | D4   | Prc/04: Released       | -4.00
+075  | D#4  | Prc/02: TalkDown       | -2.00
+076  | E4   | Prc/02: TalkDown       | -4.00
+077  | F4   | Prc/29: Guernsey       | +0.00
+078  | F#4  | Efx/14: Scratch        | +0.00
+079  | G4   | Efx/14: Scratch        | -4.00
+080  | G#4  | Prc/68: Triangle       | +0.00
+081  | A4   | Prc/69: DinrBell       | -2.00
+082  | A#4  | Efx/65: RatlBoom       | +0.00
+083  | B4   | Efx/26: FireCrkr       | -4.00
+084  | C5   | Efx/26: FireCrkr       | -3.00
+085  | C#5  | Efx/01: GutWrnch       | +3.00
+086  | D5   | Efx/01: GutWrnch       | +0.00
+087  | D#5  | Efx/01: GutWrnch       | -2.00
+088  | E5   | Efx/01: GutWrnch       | -4.00
+089  | F5   | Efx/09: DoorSlam       | +0.00
+090  | F#5  | Efx/38: TombSlam       | -4.00
+091  | G5   | Efx/49: SourMilk       | +3.00
+092  | G#5  | Efx/49: SourMilk       | -4.00
+093  | A5   | Efx/79: Saucers?       | +3.00
+094  | A#5  | Efx/79: Saucers?       | +0.00
+095  | B5   | Efx/79: Saucers?       | -4.00
+096  | C6   | Snr/92: Fringe         | +0.00

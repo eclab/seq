@@ -1,0 +1,66 @@
+Alesis D4 Factory Drumset 20 - Chromatic #2
+Root Note: 036 (C1) | Range: 036 (C1) - 096 (C6)
+
+MIDI | Note | Bank/Sound: Voice Name | Tune
+-----+------+------------------------+------
+036  | C1   | Prc/10: CngaBass       | -4.00
+037  | C#1  | Prc/10: CngaBass       | -3.00
+038  | D1   | Prc/10: CngaBass       | -2.00
+039  | D#1  | Prc/10: CngaBass       | -1.00
+040  | E1   | Prc/10: CngaBass       | +0.00
+041  | F1   | Prc/10: CngaBass       | +1.00
+042  | F#1  | Prc/10: CngaBass       | +2.00
+043  | G1   | Prc/10: CngaBass       | +3.00
+044  | G#1  | Prc/12: LoConge        | -4.00
+045  | A1   | Prc/12: LoConge        | -3.00
+046  | A#1  | Prc/12: LoConge        | -2.00
+047  | B1   | Prc/12: LoConge        | -1.00
+048  | C2   | Prc/12: LoConge        | +0.00
+049  | C#2  | Prc/12: LoConge        | +1.00
+050  | D2   | Prc/12: LoConge        | +2.00
+051  | D#2  | Prc/12: LoConge        | +3.00
+052  | E2   | Prc/11: HiConga        | -4.00
+053  | F2   | Prc/11: HiConga        | -3.00
+054  | F#2  | Prc/11: HiConga        | -2.00
+055  | G2   | Prc/11: HiConga        | -1.00
+056  | G#2  | Prc/11: HiConga        | +0.00
+057  | A2   | Prc/11: HiConga        | +1.00
+058  | A#2  | Prc/11: HiConga        | +2.00
+059  | B2   | Prc/11: HiConga        | +3.00
+060  | C3   | Prc/19: Lo Tabla       | -4.00
+061  | C#3  | Prc/19: Lo Tabla       | -3.00
+062  | D3   | Prc/19: Lo Tabla       | -2.00
+063  | D#3  | Prc/19: Lo Tabla       | -1.00
+064  | E3   | Prc/19: Lo Tabla       | +0.00
+065  | F3   | Prc/19: Lo Tabla       | +1.00
+066  | F#3  | Prc/19: Lo Tabla       | +2.00
+067  | G3   | Prc/19: Lo Tabla       | +3.00
+068  | G#3  | Prc/18: Hi Tabla       | -4.00
+069  | A3   | Prc/18: Hi Tabla       | -3.00
+070  | A#3  | Prc/18: Hi Tabla       | -2.00
+071  | B3   | Prc/18: Hi Tabla       | -1.00
+072  | C4   | Prc/18: Hi Tabla       | +0.00
+073  | C#4  | Prc/18: Hi Tabla       | +1.00
+074  | D4   | Prc/18: Hi Tabla       | +2.00
+075  | D#4  | Prc/18: Hi Tabla       | +3.00
+076  | E4   | Prc/27: Lo Cuica       | -4.00
+077  | F4   | Prc/27: Lo Cuica       | -3.00
+078  | F#4  | Prc/27: Lo Cuica       | -2.00
+079  | G4   | Prc/27: Lo Cuica       | -1.00
+080  | G#4  | Prc/27: Lo Cuica       | +0.00
+081  | A4   | Prc/27: Lo Cuica       | +1.00
+082  | A#4  | Prc/27: Lo Cuica       | +2.00
+083  | B4   | Prc/27: Lo Cuica       | +3.00
+084  | C5   | Prc/26: Hi Cuica       | -4.00
+085  | C#5  | Prc/26: Hi Cuica       | -3.00
+086  | D5   | Prc/26: Hi Cuica       | -2.00
+087  | D#5  | Prc/26: Hi Cuica       | -1.00
+088  | E5   | Prc/26: Hi Cuica       | +0.00
+089  | F5   | Prc/26: Hi Cuica       | +1.00
+090  | F#5  | Prc/26: Hi Cuica       | +2.00
+091  | G5   | Prc/26: Hi Cuica       | +3.00
+092  | G#5  | Prc/28: WhstleLo       | -4.00
+093  | A5   | Prc/28: WhstleLo       | -2.00
+094  | A#5  | Prc/28: WhstleLo       | +0.00
+095  | B5   | Prc/29: WhstleHi       | +0.00
+096  | C6   | Prc/29: WhstleHi       | +2.00
