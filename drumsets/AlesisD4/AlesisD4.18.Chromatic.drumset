@@ -1,0 +1,64 @@
+Alesis D4 18 Chromatic #1
+036	Prc|Lo Wood +0
+037	Prc|Lo Wood +1
+038	Prc|Lo Wood +2
+039	Prc|Lo Wood +3
+040	Prc|Md Wood +0
+041	Prc|Md Wood +1
+042	Prc|Md Wood +2
+043	Prc|Hi Wood +0
+044	Prc|Hi Wood +1
+045	Prc|Hi Wood +2
+046	Efx|Re-Synth -4
+047	Efx|Re-Synth -3
+048	Efx|Re-Synth -2
+049	Efx|Re-Synth -1
+050	Efx|Re-Synth +0
+051	Efx|Re-Synth +1
+052	Efx|Re-Synth +2
+053	Efx|Re-Synth +3
+054	Prc|Lo Cow -4
+055	Prc|Lo Cow -3
+056	Prc|Lo Cow -2
+057	Prc|Lo Cow -1
+058	Prc|Lo Cow +0
+059	Prc|Lo Cow +1
+060	Prc|Lo Cow +2
+061	Prc|Md Cow -2
+062	Prc|Md Cow -1
+063	Prc|Md Cow +0
+064	Prc|Md Cow +1
+065	Prc|Md Cow +2
+066	Prc|Hi Cow -3
+067	Prc|Hi Cow -2
+068	Prc|Hi Cow -1
+069	Prc|Hi Cow +0
+070	Prc|Hi Cow +1
+071	Prc|Hi Cow +2
+072	Efx|Xylimba3 -4
+073	Efx|Xylimba3 -3
+074	Efx|Xylimba3 -2
+075	Efx|Xylimba3 -1
+076	Efx|Xylimba3 +0
+077	Efx|Xylimba3 +1
+078	Efx|Xylimba3 +2
+079	Efx|Xylimba2 -3
+080	Efx|Xylimba2 -2
+081	Efx|Xylimba2 -1
+082	Efx|Xylimba2 +0
+083	Efx|Xylimba2 +1
+084	Efx|Xylimba2 +2
+085	Efx|Xylimba1 -4
+086	Efx|Xylimba1 -3
+087	Efx|Xylimba1 -2
+088	Efx|Xylimba1 -1
+089	Efx|Xylimba1 +0
+090	Efx|Xylimba1 +1
+091	Efx|Xylimba1 +2
+092	Prc|Lo Open -2
+093	Prc|Lo Open -1
+094	Prc|Lo Open +0
+095	Prc|Lo Open +1
+096	Prc|Lo Open +2
+
+# The -4 or +3 etc. are pitch offsets
